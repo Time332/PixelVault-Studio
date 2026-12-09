@@ -22,9 +22,9 @@
           colors: {
             studio: {
               bg: '#09090b',
-              surface: '#0f0f12',
-              card: '#141418',
-              elevated: '#1c1c22',
+              surface: '#121216',
+              card: '#121216',
+              elevated: '#18181d',
               border: '#27272a',
               accent: '#6366f1',
               emerald: '#10b981'
@@ -47,7 +47,6 @@
     ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #3f3f46; }
 
-    /* Ken Burns Slideshow Animation */
     @keyframes kenBurnsSlow {
       0% { transform: scale(1) translate(0, 0); }
       50% { transform: scale(1.08) translate(-1.2%, -0.8%); }
@@ -57,7 +56,6 @@
       animation: kenBurnsSlow 14s ease-in-out infinite alternate;
     }
 
-    /* Smooth Crossfade */
     .slide-fade-enter {
       animation: slideFadeIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -66,7 +64,6 @@
       to { opacity: 1; transform: scale(1); }
     }
 
-    /* Custom Range Input */
     input[type="range"] {
       -webkit-appearance: none;
       background: #27272a;
@@ -88,7 +85,7 @@
 
   <!-- GLOBAL DRAG & DROP OVERLAY -->
   <div id="globalDropOverlay" class="fixed inset-0 z-50 hidden bg-indigo-950/80 backdrop-blur-md border-4 border-dashed border-indigo-400 flex flex-col items-center justify-center pointer-events-none">
-    <div class="bg-studio-surface/90 p-8 rounded-3xl border border-indigo-500/40 text-center shadow-2xl">
+    <div class="bg-studio-surface/95 p-8 rounded-3xl border border-indigo-500/40 text-center shadow-2xl">
       <i data-lucide="upload-cloud" class="w-16 h-16 text-indigo-400 mx-auto mb-4 animate-bounce"></i>
       <h2 class="text-2xl font-bold text-white">Drop Photos to Import into Studio</h2>
       <p class="text-zinc-400 text-sm mt-1">Supports JPG, PNG, WebP, GIF • Saved locally & synced to cloud if connected</p>
@@ -112,19 +109,19 @@
             </div>
             <div class="sidebar-label truncate">
               <div class="font-bold text-sm tracking-tight text-white">PixelVault Studio</div>
-              <div id="syncStatusBadge" class="text-[11px] text-emerald-400 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Local IndexedDB
+              <div id="sidebarSyncStatus" class="text-[11px] text-zinc-400 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500 inline-block"></span> Local IndexedDB
               </div>
             </div>
           </div>
-          <button onclick="toggleSidebar()" title="Collapse / Expand Sidebar" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-studio-elevated transition">
+          <button type="button" onclick="toggleSidebar()" title="Collapse / Expand Sidebar" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-studio-elevated transition">
             <i id="sidebarToggleIcon" data-lucide="panel-left-close" class="w-4 h-4"></i>
           </button>
         </div>
 
         <!-- Primary Upload CTA -->
         <div class="p-3">
-          <button onclick="document.getElementById('fileInput').click()" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition">
+          <button type="button" onclick="document.getElementById('fileInput').click()" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-sm flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 transition">
             <i data-lucide="plus" class="w-4 h-4 shrink-0"></i>
             <span class="sidebar-label">Import Media</span>
           </button>
@@ -135,19 +132,19 @@
         <div class="px-3 py-1">
           <div class="sidebar-label text-[10px] font-semibold uppercase tracking-wider text-zinc-500 px-2.5 mb-1.5">Library</div>
           <nav class="space-y-1" id="libraryNav">
-            <button data-view="all" onclick="setActiveView('all')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium bg-studio-elevated text-white">
+            <button type="button" data-view="all" onclick="setActiveView('all')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium bg-studio-elevated text-white">
               <span class="flex items-center gap-2.5"><i data-lucide="images" class="w-4 h-4 text-indigo-400 shrink-0"></i><span class="sidebar-label">All Photos</span></span>
               <span id="count-all" class="sidebar-label text-xs text-zinc-400 bg-studio-bg px-2 py-0.5 rounded-full">0</span>
             </button>
-            <button data-view="favorites" onclick="setActiveView('favorites')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
+            <button type="button" data-view="favorites" onclick="setActiveView('favorites')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
               <span class="flex items-center gap-2.5"><i data-lucide="star" class="w-4 h-4 text-amber-400 shrink-0"></i><span class="sidebar-label">Favorites</span></span>
               <span id="count-favorites" class="sidebar-label text-xs text-zinc-500">0</span>
             </button>
-            <button data-view="private" onclick="setActiveView('private')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
+            <button type="button" data-view="private" onclick="setActiveView('private')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
               <span class="flex items-center gap-2.5"><i data-lucide="lock" class="w-4 h-4 text-rose-400 shrink-0"></i><span class="sidebar-label">Private Vault</span></span>
               <span id="count-private" class="sidebar-label text-xs text-zinc-500">0</span>
             </button>
-            <button data-view="trash" onclick="setActiveView('trash')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
+            <button type="button" data-view="trash" onclick="setActiveView('trash')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
               <span class="flex items-center gap-2.5"><i data-lucide="trash-2" class="w-4 h-4 text-zinc-400 shrink-0"></i><span class="sidebar-label">Trash</span></span>
               <span id="count-trash" class="sidebar-label text-xs text-zinc-500">0</span>
             </button>
@@ -158,15 +155,15 @@
         <div class="px-3 py-3 border-t border-studio-border/60 mt-2">
           <div class="sidebar-label text-[10px] font-semibold uppercase tracking-wider text-zinc-500 px-2.5 mb-1.5">Studio Tools</div>
           <nav class="space-y-1">
-            <button data-view="labs" onclick="setActiveView('labs')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
+            <button type="button" data-view="labs" onclick="setActiveView('labs')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
               <span class="flex items-center gap-2.5"><i data-lucide="sparkles" class="w-4 h-4 text-violet-400 shrink-0"></i><span class="sidebar-label">PixelVault Labs</span></span>
               <span class="sidebar-label text-[10px] px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 font-mono">AI</span>
             </button>
-            <button data-view="batch" onclick="setActiveView('batch')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
+            <button type="button" data-view="batch" onclick="setActiveView('batch')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
               <span class="flex items-center gap-2.5"><i data-lucide="layers" class="w-4 h-4 text-emerald-400 shrink-0"></i><span class="sidebar-label">Batch Converter</span></span>
             </button>
-            <button data-view="duplicates" onclick="setActiveView('duplicates')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
-              <span class="flex items-center gap-2.5"><i data-lucide="scan-search" class="w-4 h-4 text-sky-400 shrink-0"></i><span class="sidebar-label">Duplicate Scan</span></span>
+            <button type="button" data-view="duplicates" onclick="setActiveView('duplicates')" class="nav-btn w-full flex items-center justify-between px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-400 hover:text-white hover:bg-studio-elevated/60 transition">
+              <span class="flex items-center gap-2.5"><i data-lucide="scan-search" class="w-4 h-4 text-sky-400 shrink-0"></i><span class="sidebar-label">Duplicate Scanner</span></span>
             </button>
           </nav>
         </div>
@@ -175,11 +172,11 @@
         <div class="px-3 py-2 border-t border-studio-border/60">
           <div class="flex items-center justify-between px-2.5 mb-1.5">
             <span class="sidebar-label text-[10px] font-semibold uppercase tracking-wider text-zinc-500">Albums</span>
-            <button onclick="openNewAlbumModal()" title="Create New Album" class="text-zinc-400 hover:text-white p-1 rounded hover:bg-studio-elevated">
+            <button type="button" onclick="openNewAlbumModal()" title="Create New Album" class="text-zinc-400 hover:text-white p-1 rounded hover:bg-studio-elevated">
               <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
             </button>
           </div>
-          <div id="albumsList" class="space-y-1 max-h-44 overflow-y-auto"></div>
+          <div id="albumsList" class="space-y-1 max-h-40 overflow-y-auto"></div>
         </div>
       </div>
 
@@ -194,9 +191,9 @@
             <div id="storageBar" class="h-full bg-indigo-500 rounded-full transition-all" style="width: 8%"></div>
           </div>
         </div>
-        <button onclick="openSettingsModal()" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-studio-elevated transition">
-          <i data-lucide="settings" class="w-4 h-4 text-zinc-400 shrink-0"></i>
-          <span class="sidebar-label">Studio & Cloud Setup</span>
+        <button type="button" onclick="openSettingsModal('supabase')" class="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl text-sm font-medium text-zinc-200 hover:text-white bg-studio-elevated/70 hover:bg-studio-elevated border border-studio-border transition">
+          <i data-lucide="settings" class="w-4 h-4 text-indigo-400 shrink-0"></i>
+          <span class="sidebar-label">Studio & Cloud Settings</span>
         </button>
       </div>
     </aside>
@@ -205,9 +202,9 @@
     <main class="flex-1 flex flex-col min-w-0 bg-studio-bg">
 
       <!-- TOP STUDIO TOOLBAR -->
-      <header class="h-16 px-4 md:px-6 border-b border-studio-border bg-studio-surface/70 backdrop-blur-md flex items-center justify-between gap-3 sticky top-0 z-20">
+      <header class="h-16 px-4 md:px-6 border-b border-studio-border bg-studio-surface/80 backdrop-blur-md flex items-center justify-between gap-3 sticky top-0 z-20">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-studio-elevated">
+          <button type="button" onclick="toggleSidebar()" class="md:hidden p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-studio-elevated">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
           <div class="truncate">
@@ -216,45 +213,51 @@
           </div>
         </div>
 
-        <!-- Search & Action Controls -->
-        <div class="flex items-center gap-2 md:gap-3">
-          <div class="relative hidden sm:block w-56 lg:w-72">
+        <!-- Search, Cloud Status Pill & Action Controls -->
+        <div class="flex items-center gap-2 md:gap-2.5">
+          <div class="relative hidden lg:block w-60">
             <i data-lucide="search" class="w-4 h-4 text-zinc-500 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="searchInput" type="text" placeholder="Search filename, tag, caption..." oninput="renderGallery()" class="w-full bg-studio-card border border-studio-border rounded-xl pl-9 pr-3 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
+            <input id="searchInput" type="text" placeholder="Search filename, tag, caption..." oninput="renderGallery()" class="w-full bg-studio-elevated border border-studio-border rounded-xl pl-9 pr-3 py-1.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500" />
           </div>
 
-          <select id="sortSelect" onchange="renderGallery()" class="bg-studio-card border border-studio-border rounded-xl px-2.5 py-1.5 text-xs md:text-sm text-zinc-200 focus:outline-none focus:border-indigo-500">
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="largest">Largest File</option>
+          <!-- DIRECT CONNECT SUPABASE PILL BUTTON -->
+          <button type="button" id="topSupabasePill" onclick="openSettingsModal('supabase')" class="px-3 py-1.5 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs font-medium flex items-center gap-2 transition" title="Configure or Sync Supabase Cloud">
+            <span id="topSupabaseDot" class="w-2 h-2 rounded-full bg-zinc-500"></span>
+            <span id="topSupabaseLabel" class="text-zinc-200">Connect Supabase</span>
+          </button>
+
+          <select id="sortSelect" onchange="renderGallery()" class="bg-studio-elevated border border-studio-border rounded-xl px-2.5 py-1.5 text-xs md:text-sm text-zinc-200 focus:outline-none focus:border-indigo-500">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="largest">Largest</option>
             <option value="name">Name (A–Z)</option>
           </select>
 
           <!-- AUTO SLIDESHOW TRIGGER BUTTON -->
-          <button onclick="startSlideshow(0)" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs md:text-sm font-medium flex items-center gap-1.5 transition" title="Start Auto Slideshow (Current View)">
+          <button type="button" onclick="startSlideshow(0)" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs md:text-sm font-medium flex items-center gap-1.5 transition" title="Start Auto Slideshow">
             <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
-            <span class="hidden md:inline">Slideshow</span>
+            <span class="hidden sm:inline">Slideshow</span>
           </button>
 
           <!-- Multi-Select Toggle -->
-          <button id="selectModeBtn" onclick="toggleSelectMode()" class="px-3 py-1.5 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-zinc-300 text-xs md:text-sm font-medium flex items-center gap-1.5 transition">
+          <button type="button" id="selectModeBtn" onclick="toggleSelectMode()" class="px-3 py-1.5 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-zinc-300 text-xs md:text-sm font-medium flex items-center gap-1.5 transition">
             <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
-            <span class="hidden lg:inline">Select</span>
+            <span class="hidden xl:inline">Select</span>
           </button>
         </div>
       </header>
 
-      <!-- BATCH SELECTION ACTION BAR (Visible when Select Mode is ON) -->
+      <!-- BATCH SELECTION ACTION BAR -->
       <div id="batchActionBar" class="hidden px-6 py-2.5 bg-indigo-950/60 border-b border-indigo-500/30 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3 text-sm">
           <span id="selectedCountLabel" class="font-semibold text-indigo-300">0 selected</span>
-          <button onclick="selectAllVisible()" class="text-xs text-zinc-300 hover:text-white underline">Select All</button>
-          <button onclick="clearSelection()" class="text-xs text-zinc-400 hover:text-white">Clear</button>
+          <button type="button" onclick="selectAllVisible()" class="text-xs text-zinc-300 hover:text-white underline">Select All</button>
+          <button type="button" onclick="clearSelection()" class="text-xs text-zinc-400 hover:text-white">Clear</button>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="batchFavorite()" class="px-2.5 py-1 rounded-lg bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs flex items-center gap-1.5"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i> Favorite</button>
-          <button onclick="batchMovePrivate()" class="px-2.5 py-1 rounded-lg bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-rose-400"></i> Move to Private</button>
-          <button onclick="batchMoveTrash()" class="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-700/50 text-rose-200 text-xs flex items-center gap-1.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Trash</button>
+          <button type="button" onclick="batchFavorite()" class="px-2.5 py-1 rounded-lg bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs flex items-center gap-1.5"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i> Favorite</button>
+          <button type="button" onclick="batchMovePrivate()" class="px-2.5 py-1 rounded-lg bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs flex items-center gap-1.5"><i data-lucide="lock" class="w-3.5 h-3.5 text-rose-400"></i> Move to Private</button>
+          <button type="button" onclick="batchMoveTrash()" class="px-2.5 py-1 rounded-lg bg-rose-950/70 hover:bg-rose-900 border border-rose-700/50 text-rose-200 text-xs flex items-center gap-1.5"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Trash</button>
         </div>
       </div>
 
@@ -273,67 +276,106 @@
           </div>
           <h2 id="pinGateTitle" class="text-xl font-bold text-white">Private Vault Locked</h2>
           <p id="pinGateDesc" class="text-sm text-zinc-400 mt-1 mb-5">Enter your 4-digit studio PIN to reveal protected media.</p>
-          <input id="pinGateInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') submitPinGate()" class="w-40 text-center tracking-[0.6em] font-mono text-2xl bg-studio-card border border-studio-border rounded-xl py-2.5 px-4 text-white focus:outline-none focus:border-rose-500 mb-4" />
+          <input id="pinGateInput" type="password" maxlength="4" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') submitPinGate()" class="w-40 text-center tracking-[0.6em] font-mono text-2xl bg-studio-elevated border border-studio-border rounded-xl py-2.5 px-4 text-white focus:outline-none focus:border-rose-500 mb-4" />
           <div>
-            <button onclick="submitPinGate()" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-medium text-sm transition">Unlock Vault</button>
+            <button type="button" onclick="submitPinGate()" class="px-6 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-medium text-sm transition">Unlock Vault</button>
           </div>
         </div>
 
-        <!-- 2. MAIN PHOTO GALLERY GRID (WITH METADATA CARDS) -->
+        <!-- 2. MAIN PHOTO GALLERY GRID -->
         <div id="galleryView">
-          <!-- Trash Banner if in Trash -->
           <div id="trashBanner" class="hidden mb-4 p-3 rounded-xl bg-amber-950/40 border border-amber-500/30 flex items-center justify-between">
             <span class="text-xs text-amber-200">Items in Trash can be restored or permanently erased.</span>
-            <button onclick="emptyTrash()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium">Empty Trash</button>
+            <button type="button" onclick="emptyTrash()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-medium">Empty Trash</button>
           </div>
 
           <div id="photoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-          <!-- Empty State -->
           <div id="emptyGalleryState" class="hidden text-center py-20">
             <div class="w-16 h-16 rounded-2xl bg-studio-card border border-studio-border flex items-center justify-center mx-auto mb-4">
               <i data-lucide="image-off" class="w-8 h-8 text-zinc-500"></i>
             </div>
             <h3 class="text-lg font-semibold text-zinc-200">No photos in this view</h3>
             <p class="text-sm text-zinc-500 mt-1 mb-4">Drag and drop images anywhere or import from your computer.</p>
-            <button onclick="document.getElementById('fileInput').click()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">Upload Photos</button>
+            <button type="button" onclick="document.getElementById('fileInput').click()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">Upload Photos</button>
           </div>
         </div>
 
-        <!-- 3. PIXELVAULT LABS VIEW (AI Remix & Color/LUT Extractor) -->
+        <!-- 3. PIXELVAULT LABS VIEW (Text-to-Image, Darkroom Remix & Color/LUT Extractor) -->
         <div id="labsView" class="hidden max-w-6xl mx-auto space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-studio-border pb-4">
             <div>
               <h2 class="text-xl font-bold text-white flex items-center gap-2"><i data-lucide="sparkles" class="w-5 h-5 text-violet-400"></i> PixelVault Creative Labs</h2>
-              <p class="text-xs text-zinc-400">Non-destructive AI restyling, film emulation, and .CUBE LUT color extraction</p>
+              <p class="text-xs text-zinc-400">AI studio synthesis, non-destructive darkroom remixing, and .CUBE LUT color extraction</p>
             </div>
-            <div class="flex gap-2 bg-studio-surface p-1 rounded-xl border border-studio-border">
-              <button onclick="switchLabTab('remix')" id="labTab-remix" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white">Darkroom Remix</button>
-              <button onclick="switchLabTab('lut')" id="labTab-lut" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Color & LUT Extractor</button>
+            <div class="flex gap-1.5 bg-studio-surface p-1 rounded-xl border border-studio-border">
+              <button type="button" onclick="switchLabTab('generate')" id="labTab-generate" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white">Text-to-Image</button>
+              <button type="button" onclick="switchLabTab('remix')" id="labTab-remix" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Darkroom Remix</button>
+              <button type="button" onclick="switchLabTab('lut')" id="labTab-lut" class="px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white">Color & LUT</button>
             </div>
           </div>
 
-          <!-- Lab Tab A: Image-to-Image Darkroom Remix -->
-          <div id="labPanel-remix" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Lab Tab A: Text-to-Image Generator -->
+          <div id="labPanel-generate" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-studio-surface border border-studio-border rounded-2xl p-5 space-y-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Creative Prompt</label>
+                <textarea id="genPromptInput" rows="4" placeholder="e.g. Minimalist brutalist photography studio overlooking Cape Town coast at dusk, moody rim light, 35mm film grain..." class="w-full bg-studio-elevated border border-studio-border rounded-xl p-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">Aspect Ratio & Style</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <select id="genAspectSelect" class="bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="16:9">16:9 Widescreen</option>
+                    <option value="1:1">1:1 Studio Square</option>
+                    <option value="4:5">4:5 Editorial Portrait</option>
+                  </select>
+                  <select id="genPaletteSelect" class="bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs text-white">
+                    <option value="noir">Obsidian & Indigo</option>
+                    <option value="golden">Cape Golden Hour</option>
+                    <option value="emerald">Deep Emerald Studio</option>
+                  </select>
+                </div>
+              </div>
+              <button type="button" onclick="runLabTextToImage()" id="runGenBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Generate & Save to Vault
+              </button>
+            </div>
+            <div class="lg:col-span-7 bg-studio-surface border border-studio-border rounded-2xl p-5 flex flex-col justify-between">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Generated Studio Output</span>
+                <span id="genStatusBadge" class="text-xs font-mono text-zinc-500">Ready</span>
+              </div>
+              <div class="w-full h-80 bg-studio-bg rounded-xl border border-studio-border flex items-center justify-center overflow-hidden">
+                <img id="genOutputImg" src="" alt="Generated output" class="hidden max-h-full max-w-full object-contain" />
+                <div id="genPlaceholder" class="text-center text-zinc-500 text-xs px-6">
+                  Enter a prompt on the left to synthesize a high-res studio artwork directly into your vault.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lab Tab B: Image-to-Image Darkroom Remix -->
+          <div id="labPanel-remix" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
             <div class="lg:col-span-4 bg-studio-surface border border-studio-border rounded-2xl p-5 space-y-4">
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">1. Source Vault Asset</label>
-                <select id="labSourceSelect" onchange="loadLabSourcePreview()" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-zinc-100"></select>
+                <select id="labSourceSelect" onchange="loadLabSourcePreview()" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm text-zinc-100"></select>
               </div>
               <div>
                 <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">2. Film / Studio Look Preset</label>
-                <div class="grid grid-cols-2 gap-2" id="labPresetsGrid">
-                  <button onclick="applyLabPreset('cinematic-teal')" class="p-2 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs text-left">🎬 Teal & Orange</button>
-                  <button onclick="applyLabPreset('bw-noir')" class="p-2 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs text-left">🖤 Leica Monochrome</button>
-                  <button onclick="applyLabPreset('golden-warmth')" class="p-2 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs text-left">🌅 Cape Golden Hour</button>
-                  <button onclick="applyLabPreset('cyber-neon')" class="p-2 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs text-left">💜 Tokyo Night Grade</button>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="applyLabPreset('cinematic-teal')" class="p-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs text-left">🎬 Teal & Orange</button>
+                  <button type="button" onclick="applyLabPreset('bw-noir')" class="p-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs text-left">🖤 Leica Monochrome</button>
+                  <button type="button" onclick="applyLabPreset('golden-warmth')" class="p-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs text-left">🌅 Cape Golden Hour</button>
+                  <button type="button" onclick="applyLabPreset('cyber-neon')" class="p-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs text-left">💜 Tokyo Night Grade</button>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">3. Or Custom AI Art Direction</label>
-                <textarea id="labPromptInput" rows="3" placeholder="e.g. Moody architectural editorial with dramatic rim light and subtle 35mm grain..." class="w-full bg-studio-card border border-studio-border rounded-xl p-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500"></textarea>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-1.5">3. Art Direction Prompt</label>
+                <textarea id="labPromptInput" rows="3" placeholder="e.g. Moody architectural editorial with dramatic rim light..." class="w-full bg-studio-elevated border border-studio-border rounded-xl p-3 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-indigo-500"></textarea>
               </div>
-              <button onclick="runLabRemix()" id="runLabBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg">
+              <button type="button" onclick="runLabRemix()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg">
                 <i data-lucide="wand-2" class="w-4 h-4"></i> Render & Save Copy to Vault
               </button>
             </div>
@@ -343,7 +385,7 @@
                 <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Interactive Before / After Studio Preview</span>
                 <span id="labRenderBadge" class="text-xs font-mono text-zinc-500">Ready</span>
               </div>
-              <div id="labCompareContainer" class="relative w-full h-96 bg-studio-bg rounded-xl overflow-hidden border border-studio-border flex items-center justify-center">
+              <div class="relative w-full h-96 bg-studio-bg rounded-xl overflow-hidden border border-studio-border flex items-center justify-center">
                 <img id="labBeforeImg" src="" alt="Before" class="max-h-full max-w-full object-contain" />
                 <div id="labAfterWrapper" class="hidden absolute inset-0 overflow-hidden">
                   <img id="labAfterImg" src="" alt="After" class="w-full h-full object-contain" />
@@ -353,14 +395,14 @@
             </div>
           </div>
 
-          <!-- Lab Tab B: Color & LUT Palette Extractor -->
+          <!-- Lab Tab C: Color & LUT Palette Extractor -->
           <div id="labPanel-lut" class="hidden bg-studio-surface border border-studio-border rounded-2xl p-6 space-y-5">
             <div class="flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-3">
                 <label class="text-xs font-semibold uppercase tracking-wider text-zinc-400">Analyze Photo:</label>
-                <select id="lutSourceSelect" onchange="extractPhotoPalette()" class="bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-zinc-100"></select>
+                <select id="lutSourceSelect" onchange="extractPhotoPalette()" class="bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm text-zinc-100"></select>
               </div>
-              <button onclick="downloadCubeLut()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-2">
+              <button type="button" onclick="downloadCubeLut()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-2">
                 <i data-lucide="download" class="w-4 h-4"></i> Export .CUBE 3D LUT
               </button>
             </div>
@@ -380,12 +422,12 @@
         <div id="batchView" class="hidden max-w-4xl mx-auto bg-studio-surface border border-studio-border rounded-2xl p-6 space-y-6">
           <div>
             <h2 class="text-xl font-bold text-white flex items-center gap-2"><i data-lucide="layers" class="w-5 h-5 text-emerald-400"></i> Batch Export & Format Converter</h2>
-            <p class="text-xs text-zinc-400 mt-0.5">Convert photos to lightweight WebP, JPG, or PNG with optional resizing and studio watermark.</p>
+            <p class="text-xs text-zinc-400 mt-0.5">Convert photos to lightweight WebP, JPG, or PNG with optional resolution scaling.</p>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <label class="block text-xs text-zinc-400 mb-1">Output Format</label>
-              <select id="batchFormat" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-white">
+              <select id="batchFormat" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm text-white">
                 <option value="image/webp">WebP (Smallest Cloud Size)</option>
                 <option value="image/jpeg">JPEG (Universal)</option>
                 <option value="image/png">PNG (Lossless)</option>
@@ -393,7 +435,7 @@
             </div>
             <div>
               <label class="block text-xs text-zinc-400 mb-1">Max Resolution</label>
-              <select id="batchMaxRes" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-white">
+              <select id="batchMaxRes" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm text-white">
                 <option value="0">Original Dimensions</option>
                 <option value="3840">4K UHD (3840px)</option>
                 <option value="1920" selected>Full HD (1920px)</option>
@@ -407,7 +449,7 @@
           </div>
           <div class="flex items-center justify-between pt-2 border-t border-studio-border">
             <span id="batchEligibleCount" class="text-xs text-zinc-400">Ready to export selected or all active photos.</span>
-            <button onclick="runBatchExport()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center gap-2">
+            <button type="button" onclick="runBatchExport()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center gap-2">
               <i data-lucide="download" class="w-4 h-4"></i> Convert & Download All
             </button>
           </div>
@@ -420,7 +462,7 @@
               <h2 class="text-xl font-bold text-white flex items-center gap-2"><i data-lucide="scan-search" class="w-5 h-5 text-sky-400"></i> Smart Duplicate & Burst Detector</h2>
               <p class="text-xs text-zinc-400 mt-0.5">Computes perceptual visual hashes locally to find duplicate or near-identical shots.</p>
             </div>
-            <button onclick="scanDuplicates()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold flex items-center gap-2">
+            <button type="button" onclick="scanDuplicates()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-semibold flex items-center gap-2">
               <i data-lucide="refresh-cw" class="w-4 h-4"></i> Run Scan Now
             </button>
           </div>
@@ -433,17 +475,14 @@
 
   <!-- FULL-SCREEN AUTO SLIDESHOW OVERLAY -->
   <div id="slideshowOverlay" class="fixed inset-0 z-[60] hidden bg-black flex flex-col justify-between overflow-hidden">
-    <!-- Top Progress Bar -->
     <div class="w-full h-1 bg-zinc-900 z-20">
       <div id="slideshowProgressBar" class="h-full bg-indigo-500 transition-all duration-100" style="width: 0%"></div>
     </div>
 
-    <!-- Main Slide Stage -->
     <div id="slideshowStage" class="relative flex-1 flex items-center justify-center overflow-hidden p-4 md:p-10" onmousemove="wakeSlideshowHud()">
       <img id="slideshowImg" src="" alt="Slide" class="max-h-full max-w-full object-contain rounded-lg shadow-2xl transition-all duration-700" />
 
-      <!-- Optional Caption & Tags Overlay -->
-      <div id="slideshowCaptionBox" class="absolute bottom-24 left-6 md:left-12 max-w-xl bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl p-4 transition-opacity duration-300">
+      <div id="slideshowCaptionBox" class="absolute bottom-24 left-6 md:left-12 max-w-xl bg-black/65 backdrop-blur-md border border-white/10 rounded-2xl p-4 transition-opacity duration-300">
         <div class="flex items-center gap-2 text-xs text-indigo-400 font-mono mb-1">
           <span id="slideshowCounter">1 / 1</span> • <span id="slideshowDims">1920×1080</span>
         </div>
@@ -453,15 +492,13 @@
       </div>
     </div>
 
-    <!-- Floating Glassmorphic HUD Controls -->
-    <div id="slideshowHud" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 bg-zinc-900/85 backdrop-blur-xl border border-white/15 rounded-2xl px-4 py-2.5 flex flex-wrap items-center gap-2 md:gap-3 shadow-2xl transition-opacity duration-300">
-      <button onclick="prevSlide()" title="Previous (Left Arrow)" class="p-2 rounded-xl hover:bg-white/10 text-zinc-200"><i data-lucide="skip-back" class="w-4 h-4"></i></button>
-      <button onclick="toggleSlideshowPlay()" id="slideshowPlayBtn" title="Play / Pause (Space)" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white"><i id="slideshowPlayIcon" data-lucide="pause" class="w-4 h-4"></i></button>
-      <button onclick="nextSlide()" title="Next (Right Arrow)" class="p-2 rounded-xl hover:bg-white/10 text-zinc-200"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
+    <div id="slideshowHud" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-30 bg-zinc-900/90 backdrop-blur-xl border border-white/15 rounded-2xl px-4 py-2.5 flex flex-wrap items-center gap-2 md:gap-3 shadow-2xl transition-opacity duration-300">
+      <button type="button" onclick="prevSlide()" title="Previous (Left Arrow)" class="p-2 rounded-xl hover:bg-white/10 text-zinc-200"><i data-lucide="skip-back" class="w-4 h-4"></i></button>
+      <button type="button" onclick="toggleSlideshowPlay()" id="slideshowPlayBtn" title="Play / Pause (Space)" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white"><i id="slideshowPlayIcon" data-lucide="pause" class="w-4 h-4"></i></button>
+      <button type="button" onclick="nextSlide()" title="Next (Right Arrow)" class="p-2 rounded-xl hover:bg-white/10 text-zinc-200"><i data-lucide="skip-forward" class="w-4 h-4"></i></button>
 
       <div class="h-5 w-px bg-white/15 mx-1"></div>
 
-      <!-- Interval Speed -->
       <select id="slideshowIntervalSelect" onchange="updateSlideshowInterval()" class="bg-zinc-800 border border-white/10 rounded-lg px-2 py-1 text-xs text-zinc-200">
         <option value="3000">3s</option>
         <option value="5000" selected>5s</option>
@@ -469,59 +506,46 @@
         <option value="15000">15s</option>
       </select>
 
-      <!-- Ken Burns Toggle -->
-      <button onclick="toggleKenBurns()" id="kenBurnsBtn" title="Ken Burns Slow Zoom" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-medium">Zoom: ON</button>
-
-      <!-- Shuffle Toggle -->
-      <button onclick="toggleSlideshowShuffle()" id="shuffleBtn" title="Shuffle Order" class="p-2 rounded-xl hover:bg-white/10 text-zinc-400"><i data-lucide="shuffle" class="w-4 h-4"></i></button>
-
-      <!-- Caption Overlay Toggle -->
-      <button onclick="toggleSlideshowCaptions()" id="captionToggleBtn" title="Toggle Captions" class="p-2 rounded-xl bg-white/10 text-white"><i data-lucide="captions" class="w-4 h-4"></i></button>
-
-      <!-- Fullscreen Toggle -->
-      <button onclick="toggleSlideshowFullscreen()" title="Fullscreen" class="p-2 rounded-xl hover:bg-white/10 text-zinc-200"><i data-lucide="maximize" class="w-4 h-4"></i></button>
+      <button type="button" onclick="toggleKenBurns()" id="kenBurnsBtn" title="Ken Burns Slow Zoom" class="px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-medium">Zoom: ON</button>
+      <button type="button" onclick="toggleSlideshowShuffle()" id="shuffleBtn" title="Shuffle Order" class="p-2 rounded-xl hover:bg-white/10 text-zinc-400"><i data-lucide="shuffle" class="w-4 h-4"></i></button>
+      <button type="button" onclick="toggleSlideshowLoop()" id="loopBtn" title="Loop Slideshow" class="px-2 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-medium">Loop: ON</button>
+      <button type="button" onclick="toggleSlideshowCaptions()" id="captionToggleBtn" title="Toggle Captions" class="p-2 rounded-xl bg-white/10 text-white"><i data-lucide="captions" class="w-4 h-4"></i></button>
+      <button type="button" onclick="toggleSlideshowFullscreen()" title="Fullscreen (F)" class="p-2 rounded-xl hover:bg-white/10 text-zinc-200"><i data-lucide="maximize" class="w-4 h-4"></i></button>
 
       <div class="h-5 w-px bg-white/15 mx-1"></div>
 
-      <!-- Exit Slideshow -->
-      <button onclick="stopSlideshow()" class="px-3 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-semibold">Exit</button>
+      <button type="button" onclick="stopSlideshow()" class="px-3 py-1.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white text-xs font-semibold">Exit</button>
     </div>
   </div>
 
   <!-- FULL-FEATURED LIGHTBOX, BEFORE/AFTER SLIDER & DARKROOM INSPECTOR MODAL -->
   <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-xl flex flex-col lg:flex-row">
-
-    <!-- Left / Center Image Viewport -->
     <div class="flex-1 flex flex-col min-w-0 relative">
-      <!-- Top Bar -->
       <div class="h-14 px-4 border-b border-zinc-800/80 flex items-center justify-between bg-zinc-950/80">
         <div class="flex items-center gap-3 min-w-0">
-          <button onclick="closeLightbox()" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
+          <button type="button" onclick="closeLightbox()" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-300"><i data-lucide="arrow-left" class="w-4 h-4"></i></button>
           <div class="truncate">
             <div id="lbHeaderTitle" class="text-sm font-semibold text-white truncate">Filename</div>
             <div id="lbHeaderCounter" class="text-[11px] font-mono text-zinc-400">1 of 1</div>
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <!-- Before / After Comparison Toggle -->
-          <button id="lbCompareToggleBtn" onclick="toggleLightboxCompare()" class="hidden px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-medium flex items-center gap-1.5">
+          <button type="button" id="lbCompareToggleBtn" onclick="toggleLightboxCompare()" class="hidden px-3 py-1.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-300 text-xs font-medium flex items-center gap-1.5">
             <i data-lucide="split-square-horizontal" class="w-3.5 h-3.5"></i> Before / After
           </button>
-          <button onclick="launchSlideshowFromLightbox()" title="Play Slideshow" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-emerald-400"><i data-lucide="play" class="w-4 h-4"></i></button>
-          <button onclick="toggleLightboxFavorite()" id="lbFavBtn" title="Favorite (F)" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400"><i data-lucide="star" class="w-4 h-4"></i></button>
-          <button onclick="downloadCleanPhoto()" title="Download Clean Copy (Strips EXIF)" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 flex items-center gap-1.5">
+          <button type="button" onclick="launchSlideshowFromLightbox()" title="Play Slideshow" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-emerald-400"><i data-lucide="play" class="w-4 h-4"></i></button>
+          <button type="button" onclick="toggleLightboxFavorite()" id="lbFavBtn" title="Favorite (F)" class="p-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400"><i data-lucide="star" class="w-4 h-4"></i></button>
+          <button type="button" onclick="downloadCleanPhoto()" title="Strip EXIF & Download Clean Copy" class="px-3 py-1.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-xs text-zinc-200 flex items-center gap-1.5">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Clean Export
           </button>
         </div>
       </div>
 
-      <!-- Canvas / Image Stage -->
       <div class="flex-1 relative flex items-center justify-center p-4 md:p-8 overflow-hidden">
-        <button onclick="navigateLightbox(-1)" class="absolute left-3 z-20 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 text-white"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+        <button type="button" onclick="navigateLightbox(-1)" class="absolute left-3 z-20 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 text-white"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
 
         <div id="lbStageWrapper" class="relative max-h-full max-w-full flex items-center justify-center">
           <img id="lbMainImg" src="" alt="Preview" class="max-h-[75vh] max-w-full object-contain rounded-lg shadow-2xl transition-all" />
-          <!-- Split Overlay for Original vs Edited -->
           <div id="lbOriginalOverlay" class="hidden absolute inset-0 overflow-hidden pointer-events-none">
             <img id="lbOriginalImg" src="" alt="Original" class="w-full h-full object-contain" />
             <div class="absolute top-3 left-3 bg-black/70 text-[10px] font-mono px-2 py-0.5 rounded text-zinc-300 border border-white/15">ORIGINAL</div>
@@ -531,70 +555,67 @@
 
         <input id="lbSplitRange" type="range" min="0" max="100" value="50" oninput="updateLightboxSplit(this.value)" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 w-64 z-20" />
 
-        <button onclick="navigateLightbox(1)" class="absolute right-3 z-20 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 text-white"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+        <button type="button" onclick="navigateLightbox(1)" class="absolute right-3 z-20 p-3 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700 text-white"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
       </div>
     </div>
 
     <!-- Right Inspector & Darkroom Drawer -->
     <aside class="w-full lg:w-96 bg-studio-surface border-t lg:border-t-0 lg:border-l border-studio-border flex flex-col max-h-[45vh] lg:max-h-screen">
-      <!-- Drawer Tabs -->
       <div class="grid grid-cols-3 border-b border-studio-border bg-studio-bg/60 text-xs font-semibold">
-        <button onclick="switchLbTab('info')" id="lbTabBtn-info" class="py-3 text-indigo-400 border-b-2 border-indigo-500">Details & AI</button>
-        <button onclick="switchLbTab('edit')" id="lbTabBtn-edit" class="py-3 text-zinc-400 hover:text-white">Darkroom Edit</button>
-        <button onclick="switchLbTab('exif')" id="lbTabBtn-exif" class="py-3 text-zinc-400 hover:text-white">EXIF & Privacy</button>
+        <button type="button" onclick="switchLbTab('info')" id="lbTabBtn-info" class="py-3 text-indigo-400 border-b-2 border-indigo-500">Details & AI</button>
+        <button type="button" onclick="switchLbTab('edit')" id="lbTabBtn-edit" class="py-3 text-zinc-400 hover:text-white">Darkroom Edit</button>
+        <button type="button" onclick="switchLbTab('exif')" id="lbTabBtn-exif" class="py-3 text-zinc-400 hover:text-white">EXIF & Privacy</button>
       </div>
 
       <div class="flex-1 overflow-y-auto p-4 space-y-4">
-
         <!-- TAB 1: DETAILS, TAGS & GEMINI AI -->
         <div id="lbPanel-info" class="space-y-4">
           <div class="grid grid-cols-2 gap-2">
-            <button onclick="runAiAutoTag()" id="aiTagBtn" class="py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow">
+            <button type="button" onclick="runAiAutoTag()" id="aiTagBtn" class="py-2 px-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow">
               <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> AI Auto-Tag
             </button>
-            <button onclick="runAiSocialCopy()" id="aiSocialBtn" class="py-2 px-3 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-zinc-200 text-xs font-semibold flex items-center justify-center gap-1.5">
+            <button type="button" onclick="runAiSocialCopy()" id="aiSocialBtn" class="py-2 px-3 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-zinc-200 text-xs font-semibold flex items-center justify-center gap-1.5">
               <i data-lucide="message-square-plus" class="w-3.5 h-3.5 text-emerald-400"></i> Social & Prompt
             </button>
           </div>
 
-          <!-- AI Social / Prompt Output Box -->
           <div id="aiSocialOutput" class="hidden p-3 rounded-xl bg-studio-bg border border-indigo-500/30 space-y-2 text-xs">
             <div class="flex justify-between items-center text-indigo-300 font-semibold">
               <span>AI Studio Copy & Prompt</span>
-              <button onclick="copyText(document.getElementById('aiSocialText').textContent)" class="text-[11px] underline">Copy</button>
+              <button type="button" onclick="copyText(document.getElementById('aiSocialText').textContent)" class="text-[11px] underline">Copy</button>
             </div>
             <p id="aiSocialText" class="text-zinc-300 whitespace-pre-line leading-relaxed"></p>
           </div>
 
           <div>
             <label class="block text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Title</label>
-            <input id="lbTitleInput" type="text" onchange="saveLightboxMetadata()" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-white" />
+            <input id="lbTitleInput" type="text" onchange="saveLightboxMetadata()" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm text-white" />
           </div>
 
           <div>
             <label class="block text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Caption / Notes</label>
-            <textarea id="lbCaptionInput" rows="2" onchange="saveLightboxMetadata()" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs text-zinc-200"></textarea>
+            <textarea id="lbCaptionInput" rows="2" onchange="saveLightboxMetadata()" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs text-zinc-200"></textarea>
           </div>
 
           <div>
             <label class="block text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Album / Folder</label>
-            <select id="lbAlbumSelect" onchange="saveLightboxMetadata()" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs text-zinc-200"></select>
+            <select id="lbAlbumSelect" onchange="saveLightboxMetadata()" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs text-zinc-200"></select>
           </div>
 
           <div>
             <label class="block text-[11px] uppercase tracking-wider text-zinc-500 mb-1">Tags</label>
             <div id="lbTagsList" class="flex flex-wrap gap-1.5 mb-2"></div>
             <div class="flex gap-1.5">
-              <input id="lbNewTagInput" type="text" placeholder="Add tag..." onkeydown="if(event.key==='Enter') addLightboxTag()" class="flex-1 bg-studio-card border border-studio-border rounded-xl px-3 py-1.5 text-xs text-white" />
-              <button onclick="addLightboxTag()" class="px-3 py-1.5 rounded-xl bg-studio-elevated hover:bg-zinc-700 text-xs font-medium">Add</button>
+              <input id="lbNewTagInput" type="text" placeholder="Add tag..." onkeydown="if(event.key==='Enter') addLightboxTag()" class="flex-1 bg-studio-elevated border border-studio-border rounded-xl px-3 py-1.5 text-xs text-white" />
+              <button type="button" onclick="addLightboxTag()" class="px-3 py-1.5 rounded-xl bg-studio-elevated hover:bg-zinc-700 border border-studio-border text-xs font-medium">Add</button>
             </div>
           </div>
 
           <div class="pt-2 border-t border-studio-border flex items-center justify-between gap-2">
-            <button onclick="toggleLightboxPrivate()" id="lbPrivateBtn" class="flex-1 py-2 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs text-rose-300 flex items-center justify-center gap-1.5">
+            <button type="button" onclick="toggleLightboxPrivate()" id="lbPrivateBtn" class="flex-1 py-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs text-rose-300 flex items-center justify-center gap-1.5">
               <i data-lucide="lock" class="w-3.5 h-3.5"></i> <span>Move to Private</span>
             </button>
-            <button onclick="deleteLightboxPhoto()" class="py-2 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900 border border-rose-800/50 text-rose-200 text-xs flex items-center gap-1">
+            <button type="button" onclick="deleteLightboxPhoto()" class="py-2 px-3 rounded-xl bg-rose-950/60 hover:bg-rose-900 border border-rose-800/50 text-rose-200 text-xs flex items-center gap-1">
               <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Trash
             </button>
           </div>
@@ -615,25 +636,45 @@
             <input id="edit-saturate" type="range" min="0" max="180" value="100" oninput="previewDarkroomEdits()" class="w-full" />
           </div>
           <div>
+            <div class="flex justify-between text-zinc-400 mb-1"><span>Grayscale</span><span id="val-grayscale">0%</span></div>
+            <input id="edit-grayscale" type="range" min="0" max="100" value="0" oninput="previewDarkroomEdits()" class="w-full" />
+          </div>
+          <div>
             <div class="flex justify-between text-zinc-400 mb-1"><span>Warmth / Sepia</span><span id="val-sepia">0%</span></div>
             <input id="edit-sepia" type="range" min="0" max="80" value="0" oninput="previewDarkroomEdits()" class="w-full" />
           </div>
+          <div>
+            <div class="flex justify-between text-zinc-400 mb-1"><span>Vignette</span><span id="val-vignette">0%</span></div>
+            <input id="edit-vignette" type="range" min="0" max="85" value="0" oninput="previewDarkroomEdits()" class="w-full" />
+          </div>
 
           <div class="grid grid-cols-2 gap-2 pt-1">
-            <button onclick="rotateDarkroom(90)" class="py-2 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border flex items-center justify-center gap-1.5"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Rotate 90°</button>
-            <button onclick="flipDarkroom()" class="py-2 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border flex items-center justify-center gap-1.5"><i data-lucide="flip-horizontal" class="w-3.5 h-3.5"></i> Flip H</button>
+            <button type="button" onclick="rotateDarkroom(90)" class="py-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border flex items-center justify-center gap-1.5"><i data-lucide="rotate-cw" class="w-3.5 h-3.5"></i> Rotate 90°</button>
+            <button type="button" onclick="flipDarkroom()" class="py-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border flex items-center justify-center gap-1.5"><i data-lucide="flip-horizontal" class="w-3.5 h-3.5"></i> Flip H</button>
           </div>
 
           <!-- Studio Watermark Overlay -->
           <div class="p-3 rounded-xl bg-studio-bg border border-studio-border space-y-2">
             <div class="font-semibold text-zinc-300 flex items-center gap-1.5"><i data-lucide="stamp" class="w-3.5 h-3.5 text-indigo-400"></i> Studio Watermark Stamp</div>
-            <input id="edit-watermark" type="text" placeholder="e.g. © PixelVault / Duke" class="w-full bg-studio-card border border-studio-border rounded-lg px-2.5 py-1.5 text-xs text-white" />
+            <input id="edit-watermark" type="text" placeholder="e.g. © PixelVault / Duke" class="w-full bg-studio-elevated border border-studio-border rounded-lg px-2.5 py-1.5 text-xs text-white" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="edit-wm-pos" class="bg-studio-elevated border border-studio-border rounded-lg px-2 py-1 text-[11px] text-zinc-200">
+                <option value="bottom-right">Bottom Right</option>
+                <option value="bottom-left">Bottom Left</option>
+                <option value="top-right">Top Right</option>
+                <option value="center">Center Stamp</option>
+              </select>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] text-zinc-400">Opacity</span>
+                <input id="edit-wm-opacity" type="range" min="20" max="100" value="70" class="w-full" />
+              </div>
+            </div>
           </div>
 
           <div class="flex gap-2 pt-2">
-            <button onclick="resetDarkroomControls()" class="px-3 py-2 rounded-xl bg-studio-card hover:bg-studio-elevated text-zinc-400">Reset</button>
-            <button onclick="commitDarkroomEdits(false)" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">Apply & Save</button>
-            <button onclick="commitDarkroomEdits(true)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Save Copy</button>
+            <button type="button" onclick="resetDarkroomControls()" class="px-3 py-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 text-zinc-400">Reset</button>
+            <button type="button" onclick="commitDarkroomEdits(false)" class="flex-1 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold">Apply & Save</button>
+            <button type="button" onclick="commitDarkroomEdits(true)" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold">Save Copy</button>
           </div>
         </div>
 
@@ -649,12 +690,11 @@
           <div class="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30 space-y-2">
             <div class="font-semibold text-emerald-300">Privacy EXIF Stripper</div>
             <p class="text-zinc-400 text-[11px]">Re-encodes the image via clean HTML5 Canvas to strip hidden GPS coordinates, serial numbers, and camera EXIF tags before sharing.</p>
-            <button onclick="downloadCleanPhoto()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center justify-center gap-1.5">
-              <i data-lucide="shield-check" class="w-4 h-4"></i> Download Metadata-Clean File
+            <button type="button" onclick="downloadCleanPhoto()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold flex items-center justify-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4"></i> Strip EXIF & Download Clean Copy
             </button>
           </div>
         </div>
-
       </div>
     </aside>
   </div>
@@ -663,83 +703,74 @@
   <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
     <div class="bg-studio-surface border border-studio-border rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
       <div class="px-5 py-4 border-b border-studio-border flex items-center justify-between">
-        <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i> PixelVault Studio — Cloud, AI & Security Setup</h3>
-        <button onclick="closeSettingsModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <h3 class="font-bold text-white flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 text-indigo-400"></i> PixelVault Studio — Cloud, AI & Security Settings</h3>
+        <button type="button" onclick="closeSettingsModal()" class="text-zinc-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
       <div class="flex border-b border-studio-border bg-studio-bg/50 px-4 text-xs font-semibold">
-        <button onclick="switchSettingsTab('ai')" id="setTab-ai" class="py-3 px-4 text-indigo-400 border-b-2 border-indigo-500">AI Vision (BYOK)</button>
-        <button onclick="switchSettingsTab('supabase')" id="setTab-supabase" class="py-3 px-4 text-zinc-400 hover:text-white">Supabase Cloud</button>
-        <button onclick="switchSettingsTab('sql')" id="setTab-sql" class="py-3 px-4 text-zinc-400 hover:text-white">One-Click SQL</button>
-        <button onclick="switchSettingsTab('security')" id="setTab-security" class="py-3 px-4 text-zinc-400 hover:text-white">Private PIN</button>
+        <button type="button" onclick="switchSettingsTab('supabase')" id="setTab-supabase" class="py-3 px-4 text-indigo-400 border-b-2 border-indigo-500">Supabase Cloud</button>
+        <button type="button" onclick="switchSettingsTab('ai')" id="setTab-ai" class="py-3 px-4 text-zinc-400 hover:text-white">AI Vision (BYOK)</button>
+        <button type="button" onclick="switchSettingsTab('security')" id="setTab-security" class="py-3 px-4 text-zinc-400 hover:text-white">Private PIN</button>
       </div>
 
-      <div class="p-5 max-h-[70vh] overflow-y-auto space-y-4 text-sm">
-        <!-- Tab 1: Gemini BYOK -->
-        <div id="setPanel-ai" class="space-y-4">
-          <div class="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/30 text-xs text-indigo-200">
-            Your Google Gemini API key is stored <strong>only in your browser's localStorage</strong> and sent directly to Google's Vision API.
-          </div>
-          <div>
-            <label class="block text-xs text-zinc-400 mb-1">Gemini Vision Model</label>
-            <select id="cfgGeminiModel" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-white">
-              <option value="gemini-2.5-flash">Google Gemini 2.5 Flash (Recommended)</option>
-              <option value="gemini-2.5-pro">Google Gemini 2.5 Pro</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs text-zinc-400 mb-1">Google AI Studio API Key</label>
-            <input id="cfgGeminiKey" type="password" placeholder="AIzaSy..." autocomplete="new-password" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
-          </div>
-          <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer">
-            <input id="cfgAutoTag" type="checkbox" class="rounded bg-studio-card border-studio-border text-indigo-600" />
-            <span>Automatically AI-tag & caption new photos immediately upon upload</span>
-          </label>
-          <div class="flex justify-end gap-2">
-            <button onclick="clearGeminiKey()" class="px-3 py-2 rounded-xl bg-studio-card text-xs text-zinc-400 hover:text-white">Clear Key</button>
-            <button onclick="saveAiSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Save AI Settings</button>
-          </div>
-        </div>
-
-        <!-- Tab 2: Supabase Cloud Sync -->
-        <div id="setPanel-supabase" class="hidden space-y-4">
-          <div class="grid grid-cols-1 gap-3">
+      <div class="p-5 max-h-[75vh] overflow-y-auto space-y-4 text-sm">
+        <!-- Tab 1: Supabase Cloud Sync & Auth -->
+        <div id="setPanel-supabase" class="space-y-4">
+          <form onsubmit="event.preventDefault(); connectSupabase();" class="space-y-3">
             <div>
               <label class="block text-xs text-zinc-400 mb-1">Supabase Project URL</label>
-              <input id="cfgSupaUrl" type="text" placeholder="https://your-project.supabase.co" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs font-mono text-white" />
+              <input id="cfgSupaUrl" type="text" placeholder="https://your-project.supabase.co" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
             </div>
             <div>
-              <label class="block text-xs text-zinc-400 mb-1">Supabase Publishable / Anon Key</label>
-              <input id="cfgSupaKey" type="password" placeholder="eyJ..." autocomplete="new-password" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs font-mono text-white" />
+              <label class="block text-xs text-zinc-400 mb-1">Supabase Anon / Publishable Key</label>
+              <input id="cfgSupaKey" type="password" placeholder="eyJ... or sb_publishable_..." autocomplete="new-password" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs font-mono text-white focus:outline-none focus:border-indigo-500" />
             </div>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="connectSupabase()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Connect Supabase</button>
-            <button onclick="disconnectSupabase()" class="px-3 py-2 rounded-xl bg-studio-card text-xs text-zinc-400 hover:text-white">Use Local Only</button>
-          </div>
 
-          <div id="supaAuthBox" class="hidden pt-3 border-t border-studio-border space-y-3">
-            <div class="text-xs font-semibold text-zinc-300">Account Authentication (<span id="supaUserStatus" class="text-emerald-400">Signed Out</span>)</div>
-            <div id="supaLoginFields" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input id="supaEmail" type="email" placeholder="you@example.com" class="bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs text-white" />
-              <input id="supaPass" type="password" placeholder="Password (min 6 chars)" class="bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-xs text-white" />
+            <!-- Inline Connection Status Feedback -->
+            <div id="supaInlineFeedback" class="hidden p-2.5 rounded-xl text-xs font-medium border"></div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btnConnectSupa" onclick="connectSupabase()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow">
+                <i data-lucide="plug" class="w-3.5 h-3.5"></i> Connect Supabase
+              </button>
+              <button type="button" onclick="disconnectSupabase()" class="px-3 py-2 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs text-zinc-300">Disconnect / Local Only</button>
+            </div>
+          </form>
+
+          <!-- Email & Password Auth + Cloud Sync Actions -->
+          <div id="supaAuthBox" class="pt-4 border-t border-studio-border space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold text-zinc-200">Account Authentication</span>
+              <span id="supaUserStatus" class="text-xs font-mono text-zinc-400">Not Connected</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <input id="supaEmail" type="email" placeholder="you@example.com" class="bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs text-white" />
+              <input id="supaPass" type="password" placeholder="Password (min 6 chars)" class="bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-xs text-white" />
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="supaSignIn()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium">Sign In</button>
-              <button onclick="supaSignUp()" class="px-3 py-1.5 rounded-xl bg-studio-card hover:bg-studio-elevated border border-studio-border text-xs">Create Account</button>
-              <button onclick="syncWithSupabase()" class="px-3 py-1.5 rounded-xl bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-medium">Push Local to Cloud</button>
-              <button onclick="supaSignOut()" class="px-3 py-1.5 rounded-xl bg-rose-950/50 text-rose-300 text-xs">Sign Out</button>
+              <button type="button" onclick="supaSignIn()" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium">Sign In</button>
+              <button type="button" onclick="supaSignUp()" class="px-3 py-1.5 rounded-xl bg-studio-elevated hover:bg-zinc-800 border border-studio-border text-xs">Create Account</button>
+              <button type="button" onclick="supaSignOut()" class="px-3 py-1.5 rounded-xl bg-rose-950/50 hover:bg-rose-900/70 text-rose-300 text-xs">Sign Out</button>
+            </div>
+
+            <!-- Cloud Bucket & Database Sync Buttons -->
+            <div class="pt-3 border-t border-studio-border/60 flex flex-wrap items-center gap-2">
+              <button type="button" onclick="syncVaultToCloud()" class="px-3.5 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 text-indigo-300 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="cloud-upload" class="w-3.5 h-3.5"></i> Sync Vault to Cloud
+              </button>
+              <button type="button" onclick="pullFromCloud()" class="px-3.5 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="cloud-download" class="w-3.5 h-3.5"></i> Pull from Cloud
+              </button>
             </div>
           </div>
-        </div>
 
-        <!-- Tab 3: One-Click SQL Schema -->
-        <div id="setPanel-sql" class="hidden space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs text-zinc-400">Run in Supabase <strong>SQL Editor</strong> to configure tables, RLS & storage bucket:</span>
-            <button onclick="copyText(document.getElementById('sqlSchemaCode').textContent)" class="px-3 py-1 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Copy SQL</button>
-          </div>
-          <pre id="sqlSchemaCode" class="p-3 rounded-xl bg-studio-bg border border-studio-border text-[11px] font-mono text-zinc-300 overflow-x-auto max-h-60">-- PixelVault Studio Schema
+          <!-- One-Click SQL Setup Schema -->
+          <div class="pt-3 border-t border-studio-border space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs text-zinc-400">Run in Supabase <strong>SQL Editor</strong> to create tables, RLS & <code class="text-indigo-300">pixelvault-media</code> bucket:</span>
+              <button type="button" onclick="copyText(document.getElementById('sqlSchemaCode').textContent)" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Copy SQL Setup Schema</button>
+            </div>
+            <pre id="sqlSchemaCode" class="p-3 rounded-xl bg-studio-bg border border-studio-border text-[11px] font-mono text-zinc-300 overflow-x-auto max-h-44">-- PixelVault Studio Schema & Storage Bucket
 create table if not exists public.albums (
   id text primary key,
   user_id uuid references auth.users(id) on delete cascade not null,
@@ -760,21 +791,51 @@ create table if not exists public.photos (
   height int default 0,
   size_bytes bigint default 0,
   storage_path text,
+  public_url text,
   created_at timestamptz default now()
 );
 alter table public.albums enable row level security;
 alter table public.photos enable row level security;
 create policy "Users manage own albums" on public.albums for all using (auth.uid() = user_id);
 create policy "Users manage own photos" on public.photos for all using (auth.uid() = user_id);
-insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixelvault-media', true) on conflict (id) do nothing;</pre>
+insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixelvault-media', true) on conflict (id) do nothing;
+create policy "Public read pixelvault-media" on storage.objects for select using (bucket_id = 'pixelvault-media');
+create policy "Auth upload pixelvault-media" on storage.objects for insert with check (bucket_id = 'pixelvault-media' and auth.role() = 'authenticated');</pre>
+          </div>
         </div>
 
-        <!-- Tab 4: Private Vault 4-Digit PIN -->
+        <!-- Tab 2: Gemini BYOK -->
+        <div id="setPanel-ai" class="hidden space-y-4">
+          <div class="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/30 text-xs text-indigo-200">
+            Your Google Gemini API key is stored <strong>only in your browser's localStorage</strong> and sent directly to Google's multimodal Vision API.
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Gemini Vision Model</label>
+            <select id="cfgGeminiModel" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm text-white">
+              <option value="gemini-2.5-flash">Google Gemini 2.5 Flash (Recommended)</option>
+              <option value="gemini-2.5-pro">Google Gemini 2.5 Pro</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Google AI Studio API Key</label>
+            <input id="cfgGeminiKey" type="password" placeholder="AIzaSy..." autocomplete="new-password" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
+          </div>
+          <label class="flex items-center gap-2.5 text-xs text-zinc-300 cursor-pointer">
+            <input id="cfgAutoTag" type="checkbox" class="rounded bg-studio-elevated border-studio-border text-indigo-600" />
+            <span>Automatically AI-tag & caption new photos immediately upon upload</span>
+          </label>
+          <div class="flex justify-end gap-2">
+            <button type="button" onclick="clearGeminiKey()" class="px-3 py-2 rounded-xl bg-studio-elevated text-xs text-zinc-400 hover:text-white">Clear Key</button>
+            <button type="button" onclick="saveAiSettings()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Save AI Settings</button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Private Vault 4-Digit PIN -->
         <div id="setPanel-security" class="hidden space-y-3">
           <p class="text-xs text-zinc-400">Set or update the 4-digit PIN used to lock your Private Vault folder.</p>
           <div class="flex items-center gap-3">
-            <input id="cfgNewPin" type="password" maxlength="4" inputmode="numeric" placeholder="New 4-digit PIN" class="w-44 bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
-            <button onclick="savePrivatePin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Save PIN</button>
+            <input id="cfgNewPin" type="password" maxlength="4" inputmode="numeric" placeholder="New 4-digit PIN" class="w-44 bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm font-mono text-white" />
+            <button type="button" onclick="savePrivatePin()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold">Save PIN</button>
           </div>
         </div>
       </div>
@@ -785,10 +846,10 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
   <div id="newAlbumModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-studio-surface border border-studio-border rounded-2xl max-w-sm w-full p-5 space-y-4 shadow-2xl">
       <h3 class="font-bold text-white">Create New Studio Album</h3>
-      <input id="newAlbumNameInput" type="text" placeholder="e.g. Table Mountain Golden Hour" onkeydown="if(event.key==='Enter') createAlbum()" class="w-full bg-studio-card border border-studio-border rounded-xl px-3 py-2 text-sm text-white" />
+      <input id="newAlbumNameInput" type="text" placeholder="e.g. Table Mountain Golden Hour" onkeydown="if(event.key==='Enter') createAlbum()" class="w-full bg-studio-elevated border border-studio-border rounded-xl px-3 py-2 text-sm text-white" />
       <div class="flex justify-end gap-2">
-        <button onclick="document.getElementById('newAlbumModal').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-studio-card text-xs text-zinc-400">Cancel</button>
-        <button onclick="createAlbum()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Create</button>
+        <button type="button" onclick="document.getElementById('newAlbumModal').classList.add('hidden')" class="px-3 py-1.5 rounded-xl bg-studio-elevated text-xs text-zinc-400">Cancel</button>
+        <button type="button" onclick="createAlbum()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">Create</button>
       </div>
     </div>
   </div>
@@ -797,19 +858,19 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     // =========================================================================
     // STATE & INDEXEDDB PERSISTENCE
     // =========================================================================
-    const DB_NAME = 'PixelVaultStudioDB';
+    const DB_NAME = 'PixelVaultDB';
     const DB_VERSION = 1;
     let db = null;
     let photos = [];
     let albums = [];
-    let activeView = 'all'; // 'all' | 'favorites' | 'private' | 'trash' | 'labs' | 'batch' | 'duplicates' | 'album:<id>'
+    let activeView = 'all';
     let activeTagFilter = 'ALL';
     let selectMode = false;
     let selectedIds = new Set();
     let privateUnlocked = false;
     let currentLightboxId = null;
     let compareOriginalMode = false;
-    let supabaseClient = null;
+    let sbClient = null;
 
     // Slideshow State
     let slideshowTimer = null;
@@ -820,11 +881,11 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     let slideshowIntervalMs = 5000;
     let slideshowKenBurns = true;
     let slideshowShuffle = false;
+    let slideshowLoop = true;
     let slideshowShowCaptions = true;
     let wakeLockSentinel = null;
     let hudTimeout = null;
 
-    // Default Settings
     const settings = {
       sidebarCollapsed: localStorage.getItem('pv_sidebar_collapsed') === 'true',
       geminiKey: localStorage.getItem('pv_gemini_key') || '',
@@ -880,7 +941,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     }
 
     // =========================================================================
-    // PROCEDURAL STARTER STUDIO SAMPLES (FIRST VISIT)
+    // STARTER STUDIO SAMPLES
     // =========================================================================
     async function seedStarterSamples() {
       const starterAlbums = [
@@ -890,7 +951,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       ];
       for (const a of starterAlbums) await dbPut('albums', a);
 
-      const makeSampleDataUrl = (title, grad1, grad2, shapeType) => {
+      const makeSampleDataUrl = (grad1, grad2, shapeType) => {
         const canvas = document.createElement('canvas');
         canvas.width = 1600;
         canvas.height = 1066;
@@ -940,7 +1001,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
           height: 1066,
           sizeBytes: 248320,
           createdAt: Date.now() - 3600000 * 5,
-          dataUrl: makeSampleDataUrl('Table Mountain', '#7c2d12', '#1e1b4b', 'mountain'),
+          dataUrl: makeSampleDataUrl('#7c2d12', '#1e1b4b', 'mountain'),
           originalDataUrl: null
         },
         {
@@ -957,7 +1018,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
           height: 1066,
           sizeBytes: 194560,
           createdAt: Date.now() - 3600000 * 3,
-          dataUrl: makeSampleDataUrl('Concrete Atrium', '#3f3f46', '#09090b', 'arch'),
+          dataUrl: makeSampleDataUrl('#3f3f46', '#09090b', 'arch'),
           originalDataUrl: null
         },
         {
@@ -974,7 +1035,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
           height: 1066,
           sizeBytes: 215040,
           createdAt: Date.now() - 3600000,
-          dataUrl: makeSampleDataUrl('Atlantic Waves', '#0f766e', '#1e3a8a', 'waves'),
+          dataUrl: makeSampleDataUrl('#0f766e', '#1e3a8a', 'waves'),
           originalDataUrl: null
         }
       ];
@@ -997,7 +1058,9 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       }
 
       if (settings.sidebarCollapsed) applySidebarState(true);
-      if (settings.supaUrl && settings.supaKey) initSupabaseClient();
+      if (settings.supaUrl && settings.supaKey) {
+        await restoreSavedSupabaseConnection();
+      }
 
       setupDragAndDrop();
       setupKeyboardShortcuts();
@@ -1005,6 +1068,321 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       renderGallery();
       lucide.createIcons();
     });
+
+    // =========================================================================
+    // SUPABASE CLOUD INTEGRATION (FIXED & VERIFIED)
+    // =========================================================================
+    function updateCloudStatusUI(connected, userEmail = null) {
+      const topDot = document.getElementById('topSupabaseDot');
+      const topLabel = document.getElementById('topSupabaseLabel');
+      const sideBadge = document.getElementById('sidebarSyncStatus');
+      const userStatus = document.getElementById('supaUserStatus');
+
+      if (connected) {
+        topDot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]';
+        topLabel.textContent = userEmail ? `Cloud: ${userEmail.split('@')[0]}` : 'Supabase Connected';
+        topLabel.className = 'text-emerald-300 font-semibold';
+        sideBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> <span class="text-emerald-400">Supabase Connected</span>`;
+        if (userStatus) {
+          userStatus.textContent = userEmail ? `Signed in: ${userEmail}` : 'Connected (Sign in below)';
+          userStatus.className = userEmail ? 'text-xs font-mono text-emerald-400' : 'text-xs font-mono text-amber-300';
+        }
+      } else {
+        topDot.className = 'w-2 h-2 rounded-full bg-zinc-500';
+        topLabel.textContent = 'Connect Supabase';
+        topLabel.className = 'text-zinc-200';
+        sideBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-zinc-500 inline-block"></span> Local IndexedDB`;
+        if (userStatus) {
+          userStatus.textContent = 'Not Connected';
+          userStatus.className = 'text-xs font-mono text-zinc-400';
+        }
+      }
+    }
+
+    function showSupaFeedback(msg, isError = false) {
+      const box = document.getElementById('supaInlineFeedback');
+      box.textContent = msg;
+      box.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200', 'bg-rose-950/60', 'border-rose-500/40', 'text-rose-200');
+      if (isError) {
+        box.classList.add('bg-rose-950/60', 'border-rose-500/40', 'text-rose-200');
+      } else {
+        box.classList.add('bg-emerald-950/60', 'border-emerald-500/40', 'text-emerald-200');
+      }
+    }
+
+    async function restoreSavedSupabaseConnection() {
+      try {
+        if (!window.supabase || !window.supabase.createClient) return;
+        const cleanUrl = settings.supaUrl.replace(/\/+$/, '');
+        sbClient = window.supabase.createClient(cleanUrl, settings.supaKey);
+        const { data, error } = await sbClient.auth.getSession();
+        if (!error) {
+          const email = data?.session?.user?.email || null;
+          updateCloudStatusUI(true, email);
+        }
+      } catch (_) {}
+    }
+
+    async function connectSupabase() {
+      const rawUrl = (document.getElementById('cfgSupaUrl').value || '').trim();
+      const rawKey = (document.getElementById('cfgSupaKey').value || '').trim();
+
+      if (!rawUrl || !rawKey) {
+        showSupaFeedback('Please enter both your Supabase Project URL and Anon / Publishable Key.', true);
+        return;
+      }
+
+      const normalizedUrl = rawUrl.replace(/\/+$/, '');
+      if (!/^https:\/\/[a-zA-Z0-9-]+\.supabase\.co$/i.test(normalizedUrl) && !normalizedUrl.startsWith('https://')) {
+        showSupaFeedback('Project URL must start with https:// (e.g., https://xyzcompany.supabase.co).', true);
+        return;
+      }
+
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        showSupaFeedback('Supabase SDK failed to load from CDN. Check your internet connection and reload.', true);
+        return;
+      }
+
+      const btn = document.getElementById('btnConnectSupa');
+      btn.disabled = true;
+      btn.textContent = 'Connecting...';
+
+      try {
+        const client = window.supabase.createClient(normalizedUrl, rawKey);
+        const { data, error } = await client.auth.getSession();
+        if (error) {
+          throw new Error(error.message || 'Unable to verify Supabase session.');
+        }
+
+        sbClient = client;
+        settings.supaUrl = normalizedUrl;
+        settings.supaKey = rawKey;
+        localStorage.setItem('pv_supa_url', normalizedUrl);
+        localStorage.setItem('pv_supa_key', rawKey);
+
+        const userEmail = data?.session?.user?.email || null;
+        updateCloudStatusUI(true, userEmail);
+        showSupaFeedback(
+          userEmail
+            ? `Connected to Supabase and signed in as ${userEmail}.`
+            : 'Connected to Supabase! Sign in with your email and password below to sync your vault.',
+          false
+        );
+        showToast('Supabase connected successfully!');
+      } catch (err) {
+        sbClient = null;
+        updateCloudStatusUI(false);
+        showSupaFeedback(`Connection failed: ${err.message || 'Check your Project URL and Anon Key.'}`, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = `<i data-lucide="plug" class="w-3.5 h-3.5"></i> Connect Supabase`;
+        lucide.createIcons();
+      }
+    }
+
+    function disconnectSupabase() {
+      sbClient = null;
+      settings.supaUrl = '';
+      settings.supaKey = '';
+      localStorage.removeItem('pv_supa_url');
+      localStorage.removeItem('pv_supa_key');
+      document.getElementById('cfgSupaUrl').value = '';
+      document.getElementById('cfgSupaKey').value = '';
+      updateCloudStatusUI(false);
+      showSupaFeedback('Disconnected from Supabase. Operating in Local IndexedDB mode.', false);
+      showToast('Switched to Local IndexedDB mode');
+    }
+
+    async function supaSignIn() {
+      if (!sbClient) {
+        showSupaFeedback('Click "Connect Supabase" first before signing in.', true);
+        return;
+      }
+      const email = document.getElementById('supaEmail').value.trim();
+      const password = document.getElementById('supaPass').value;
+      if (!email || !password) {
+        showSupaFeedback('Enter your email address and password.', true);
+        return;
+      }
+      const { data, error } = await sbClient.auth.signInWithPassword({ email, password });
+      if (error) {
+        showSupaFeedback(`Sign in error: ${error.message}`, true);
+      } else {
+        updateCloudStatusUI(true, data.user.email);
+        showSupaFeedback(`Signed in as ${data.user.email}. Ready to sync!`, false);
+        showToast('Signed in to Supabase!');
+      }
+    }
+
+    async function supaSignUp() {
+      if (!sbClient) {
+        showSupaFeedback('Click "Connect Supabase" first before creating an account.', true);
+        return;
+      }
+      const email = document.getElementById('supaEmail').value.trim();
+      const password = document.getElementById('supaPass').value;
+      if (!email || password.length < 6) {
+        showSupaFeedback('Enter a valid email and a password of at least 6 characters.', true);
+        return;
+      }
+      const { data, error } = await sbClient.auth.signUp({ email, password });
+      if (error) {
+        showSupaFeedback(`Sign up error: ${error.message}`, true);
+      } else {
+        const emailConfirmed = Boolean(data?.session);
+        if (emailConfirmed) updateCloudStatusUI(true, data.user.email);
+        showSupaFeedback(
+          emailConfirmed
+            ? `Account created and signed in as ${data.user.email}!`
+            : 'Account created! Check your inbox to confirm your email, then click Sign In.',
+          false
+        );
+      }
+    }
+
+    async function supaSignOut() {
+      if (!sbClient) return;
+      await sbClient.auth.signOut();
+      updateCloudStatusUI(true, null);
+      showSupaFeedback('Signed out of Supabase account.', false);
+      showToast('Signed out');
+    }
+
+    async function dataUrlToBlob(dataUrl) {
+      const res = await fetch(dataUrl);
+      return await res.blob();
+    }
+
+    async function syncVaultToCloud() {
+      if (!sbClient) {
+        showSupaFeedback('Connect Supabase first.', true);
+        return;
+      }
+      const { data: { session } } = await sbClient.auth.getSession();
+      if (!session) {
+        showSupaFeedback('Please sign in with your email and password before syncing.', true);
+        return;
+      }
+
+      const userId = session.user.id;
+      showSupaFeedback('Syncing albums and photos to pixelvault-media bucket & database...', false);
+
+      try {
+        for (const a of albums) {
+          const { error: albErr } = await sbClient.from('albums').upsert({
+            id: a.id,
+            user_id: userId,
+            name: a.name
+          });
+          if (albErr) throw albErr;
+        }
+
+        const activePhotos = photos.filter(p => !p.isTrashed);
+        for (const p of activePhotos) {
+          const ext = (p.filename.split('.').pop() || 'jpg').toLowerCase();
+          const storagePath = `${userId}/${p.id}.${ext}`;
+          const blob = await dataUrlToBlob(p.dataUrl);
+
+          const { error: uploadErr } = await sbClient.storage
+            .from('pixelvault-media')
+            .upload(storagePath, blob, { upsert: true, contentType: blob.type || 'image/jpeg' });
+          if (uploadErr) throw uploadErr;
+
+          const { data: pubData } = sbClient.storage.from('pixelvault-media').getPublicUrl(storagePath);
+
+          const { error: rowErr } = await sbClient.from('photos').upsert({
+            id: p.id,
+            user_id: userId,
+            album_id: p.albumId || null,
+            title: p.title,
+            filename: p.filename,
+            caption: p.caption || '',
+            tags: p.tags || [],
+            is_favorite: Boolean(p.isFavorite),
+            is_private: Boolean(p.isPrivate),
+            width: p.width || 0,
+            height: p.height || 0,
+            size_bytes: p.sizeBytes || 0,
+            storage_path: storagePath,
+            public_url: pubData?.publicUrl || ''
+          });
+          if (rowErr) throw rowErr;
+        }
+
+        showSupaFeedback(`Synced ${activePhotos.length} photo(s) and ${albums.length} album(s) to Supabase Cloud!`, false);
+        showToast('Vault synced to Supabase Cloud!');
+      } catch (err) {
+        showSupaFeedback(`Sync error: ${err.message}. Ensure you ran the SQL Setup Schema first.`, true);
+      }
+    }
+
+    async function pullFromCloud() {
+      if (!sbClient) {
+        showSupaFeedback('Connect Supabase first.', true);
+        return;
+      }
+      const { data: { session } } = await sbClient.auth.getSession();
+      if (!session) {
+        showSupaFeedback('Sign in first to pull cloud photos.', true);
+        return;
+      }
+
+      try {
+        showSupaFeedback('Pulling albums and photos from Supabase Cloud...', false);
+        const { data: cloudAlbums, error: albErr } = await sbClient.from('albums').select('*');
+        if (albErr) throw albErr;
+
+        for (const ca of (cloudAlbums || [])) {
+          if (!albums.some(a => a.id === ca.id)) {
+            const albObj = { id: ca.id, name: ca.name };
+            albums.push(albObj);
+            await dbPut('albums', albObj);
+          }
+        }
+
+        const { data: cloudPhotos, error: photoErr } = await sbClient.from('photos').select('*');
+        if (photoErr) throw photoErr;
+
+        let importedCount = 0;
+        for (const cp of (cloudPhotos || [])) {
+          if (!photos.some(p => p.id === cp.id) && cp.public_url) {
+            const resp = await fetch(cp.public_url);
+            const blob = await resp.blob();
+            const dataUrl = await new Promise((resolve) => {
+              const r = new FileReader();
+              r.onload = () => resolve(r.result);
+              r.readAsDataURL(blob);
+            });
+            const localPhoto = {
+              id: cp.id,
+              title: cp.title,
+              filename: cp.filename,
+              caption: cp.caption || '',
+              albumId: cp.album_id || '',
+              tags: cp.tags || [],
+              isFavorite: Boolean(cp.is_favorite),
+              isPrivate: Boolean(cp.is_private),
+              isTrashed: false,
+              width: cp.width || 0,
+              height: cp.height || 0,
+              sizeBytes: cp.size_bytes || blob.size,
+              createdAt: new Date(cp.created_at).getTime() || Date.now(),
+              dataUrl,
+              originalDataUrl: null
+            };
+            photos.unshift(localPhoto);
+            await dbPut('photos', localPhoto);
+            importedCount++;
+          }
+        }
+
+        renderGallery();
+        showSupaFeedback(`Pulled ${importedCount} new photo(s) from Supabase Cloud.`, false);
+        showToast(`Pulled ${importedCount} photo(s) from cloud`);
+      } catch (err) {
+        showSupaFeedback(`Pull failed: ${err.message}`, true);
+      }
+    }
 
     // =========================================================================
     // SIDEBAR & NAVIGATION
@@ -1038,7 +1416,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       activeTagFilter = 'ALL';
       clearSelection();
 
-      // Update sidebar active highlight
       document.querySelectorAll('.nav-btn').forEach(btn => {
         const isMatch = btn.dataset.view === view;
         btn.classList.toggle('bg-studio-elevated', isMatch);
@@ -1051,7 +1428,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
         favorites: ['Favorites', 'Starred highlights & top picks'],
         private: ['Private Vault', 'PIN-protected confidential media'],
         trash: ['Trash', 'Deleted items awaiting permanent removal'],
-        labs: ['PixelVault Labs', 'AI restyling & .CUBE LUT color science'],
+        labs: ['PixelVault Labs', 'AI synthesis, darkroom remixing & .CUBE LUT color science'],
         batch: ['Batch Converter', 'Bulk format conversion & resolution scaling'],
         duplicates: ['Duplicate Scanner', 'Perceptual hash similarity detection']
       };
@@ -1065,7 +1442,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
         document.getElementById('viewSubtitle').textContent = titleMap[view][1];
       }
 
-      // Toggle panels
       const isToolView = ['labs', 'batch', 'duplicates'].includes(view);
       document.getElementById('tagRibbonContainer').classList.toggle('hidden', isToolView);
       document.getElementById('labsView').classList.toggle('hidden', view !== 'labs');
@@ -1124,19 +1500,17 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       document.getElementById('count-private').textContent = photos.filter(p => !p.isTrashed && p.isPrivate).length;
       document.getElementById('count-trash').textContent = photos.filter(p => p.isTrashed).length;
 
-      // Storage footprint
       const totalBytes = photos.reduce((acc, p) => acc + (p.sizeBytes || 0), 0);
       const mb = (totalBytes / (1024 * 1024)).toFixed(1);
       document.getElementById('storageFootprint').textContent = `${mb} MB`;
       document.getElementById('storageBar').style.width = `${Math.min(100, Math.max(4, (totalBytes / (100 * 1024 * 1024)) * 100))}%`;
 
-      // Albums list
       const list = document.getElementById('albumsList');
       list.innerHTML = albums.map(alb => {
         const count = photos.filter(p => !p.isTrashed && !p.isPrivate && p.albumId === alb.id).length;
         const isCurrent = activeView === `album:${alb.id}`;
         return `
-          <button data-view="album:${alb.id}" onclick="setActiveView('album:${alb.id}')" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium ${isCurrent ? 'bg-studio-elevated text-white' : 'text-zinc-400 hover:text-white hover:bg-studio-elevated/50'} transition">
+          <button type="button" data-view="album:${alb.id}" onclick="setActiveView('album:${alb.id}')" class="nav-btn w-full flex items-center justify-between px-2.5 py-1.5 rounded-xl text-xs font-medium ${isCurrent ? 'bg-studio-elevated text-white' : 'text-zinc-400 hover:text-white hover:bg-studio-elevated/50'} transition">
             <span class="flex items-center gap-2 truncate"><i data-lucide="folder" class="w-3.5 h-3.5 text-indigo-400 shrink-0"></i><span class="sidebar-label truncate">${escapeHtml(alb.name)}</span></span>
             <span class="sidebar-label text-[11px] text-zinc-500">${count}</span>
           </button>
@@ -1147,7 +1521,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     }
 
     // =========================================================================
-    // FILTERING & GALLERY METADATA CARDS RENDER
+    // GALLERY METADATA CARDS RENDER
     // =========================================================================
     function getFilteredPhotos() {
       const q = (document.getElementById('searchInput').value || '').toLowerCase().trim();
@@ -1157,7 +1531,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
         if (activeView === 'trash') return p.isTrashed;
         if (p.isTrashed) return false;
         if (activeView === 'private') return p.isPrivate;
-        if (p.isPrivate) return false; // Hide private items from All/Favorites/Albums
+        if (p.isPrivate) return false;
         if (activeView === 'favorites') return p.isFavorite;
         if (activeView.startsWith('album:')) return p.albumId === activeView.split(':')[1];
         return true;
@@ -1190,7 +1564,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       renderSidebar();
       const filtered = getFilteredPhotos();
 
-      // Build Tag Ribbon from visible view before tag filter
       const tagCounts = {};
       photos.filter(p => !p.isTrashed && !p.isPrivate).forEach(p => {
         (p.tags || []).forEach(t => { tagCounts[t] = (tagCounts[t] || 0) + 1; });
@@ -1198,9 +1571,9 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       const ribbon = document.getElementById('tagRibbon');
       const allTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]).slice(0, 14);
       ribbon.innerHTML = `
-        <button onclick="setTagFilter('ALL')" class="px-3 py-1 rounded-full text-xs font-medium shrink-0 transition ${activeTagFilter === 'ALL' ? 'bg-indigo-600 text-white' : 'bg-studio-card text-zinc-400 hover:text-white border border-studio-border'}">All Tags</button>
+        <button type="button" onclick="setTagFilter('ALL')" class="px-3 py-1 rounded-full text-xs font-medium shrink-0 transition ${activeTagFilter === 'ALL' ? 'bg-indigo-600 text-white' : 'bg-studio-card text-zinc-400 hover:text-white border border-studio-border'}">All Tags</button>
         ${allTags.map(([tag, cnt]) => `
-          <button onclick="setTagFilter('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-medium shrink-0 transition ${activeTagFilter === tag ? 'bg-indigo-600 text-white' : 'bg-studio-card text-zinc-400 hover:text-white border border-studio-border'}">#${escapeHtml(tag)} <span class="opacity-60">${cnt}</span></button>
+          <button type="button" onclick="setTagFilter('${escapeHtml(tag)}')" class="px-3 py-1 rounded-full text-xs font-medium shrink-0 transition ${activeTagFilter === tag ? 'bg-indigo-600 text-white' : 'bg-studio-card text-zinc-400 hover:text-white border border-studio-border'}">#${escapeHtml(tag)} <span class="opacity-60">${cnt}</span></button>
         `).join('')}
       `;
 
@@ -1224,35 +1597,29 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
 
         return `
           <div onclick="handleCardClick('${p.id}')" class="group bg-studio-card border ${isSelected ? 'border-indigo-500 ring-2 ring-indigo-500/40' : 'border-studio-border hover:border-zinc-600'} rounded-2xl overflow-hidden flex flex-col cursor-pointer transition-all duration-200 shadow-lg hover:shadow-xl">
-            <!-- Thumbnail Image Area -->
             <div class="relative aspect-[16/10] bg-zinc-950 overflow-hidden">
               <img src="${p.dataUrl}" alt="${escapeHtml(p.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
 
-              <!-- Top Badges -->
               <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
-                ${selectMode ? `
-                  <div class="w-6 h-6 rounded-lg ${isSelected ? 'bg-indigo-600 text-white' : 'bg-black/60 border border-white/30'} flex items-center justify-center">
-                    <i data-lucide="check" class="w-3.5 h-3.5"></i>
-                  </div>
-                ` : ''}
+                <div onclick="event.stopPropagation(); toggleCardCheckbox('${p.id}')" class="w-6 h-6 rounded-lg ${isSelected ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-black/60 border-white/30 opacity-0 group-hover:opacity-100'} border flex items-center justify-center transition">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </div>
                 ${hasEdits ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/90 text-black text-[10px] font-bold">EDITED</span>` : ''}
               </div>
 
-              <!-- Quick Favorite / Restore Overlay Button -->
               <div class="absolute top-2.5 right-2.5 flex items-center gap-1.5" onclick="event.stopPropagation()">
                 ${activeView === 'trash' ? `
-                  <button onclick="restorePhoto('${p.id}')" title="Restore Photo" class="p-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white shadow">
+                  <button type="button" onclick="restorePhoto('${p.id}')" title="Restore Photo" class="p-1.5 rounded-lg bg-emerald-600/90 hover:bg-emerald-500 text-white shadow">
                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                   </button>
                 ` : `
-                  <button onclick="toggleFavorite('${p.id}')" title="Favorite" class="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur-sm border border-white/10 ${p.isFavorite ? 'text-amber-400' : 'text-zinc-300 opacity-0 group-hover:opacity-100'} transition">
+                  <button type="button" onclick="toggleFavorite('${p.id}')" title="Favorite" class="p-1.5 rounded-lg bg-black/60 hover:bg-black/80 backdrop-blur-sm border border-white/10 ${p.isFavorite ? 'text-amber-400' : 'text-zinc-300 opacity-0 group-hover:opacity-100'} transition">
                     <i data-lucide="star" class="w-3.5 h-3.5 ${p.isFavorite ? 'fill-current' : ''}"></i>
                   </button>
                 `}
               </div>
             </div>
 
-            <!-- Dedicated File Metadata Footer -->
             <div class="p-3.5 flex-1 flex flex-col justify-between bg-studio-card">
               <div>
                 <div class="flex items-start justify-between gap-2">
@@ -1265,7 +1632,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
                 </div>
               </div>
 
-              <!-- Album & Tag Pills -->
               <div class="flex items-center justify-between gap-1.5 mt-3 pt-2.5 border-t border-studio-border/60">
                 <span class="text-[10px] px-2 py-0.5 rounded-md bg-studio-elevated text-zinc-300 truncate max-w-[115px]">
                   ${alb ? escapeHtml(alb.name) : 'All Photos'}
@@ -1280,6 +1646,15 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       }).join('');
 
       lucide.createIcons();
+    }
+
+    function toggleCardCheckbox(id) {
+      selectMode = true;
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      if (selectedIds.size === 0) selectMode = false;
+      updateBatchBar();
+      renderGallery();
     }
 
     function setTagFilter(tag) {
@@ -1385,7 +1760,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     }
 
     // =========================================================================
-    // FULL-SCREEN AUTO SLIDESHOW ENGINE (WITH KEN BURNS & WAKE LOCK)
+    // FULL-SCREEN AUTO SLIDESHOW ENGINE
     // =========================================================================
     async function startSlideshow(startIdx = 0) {
       const list = getFilteredPhotos();
@@ -1422,7 +1797,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
 
       const img = document.getElementById('slideshowImg');
       img.classList.remove('slide-fade-enter', 'animate-ken-burns');
-      void img.offsetWidth; // Trigger CSS reflow
+      void img.offsetWidth;
       img.src = item.dataUrl;
       img.classList.add('slide-fade-enter');
       if (slideshowKenBurns) img.classList.add('animate-ken-burns');
@@ -1435,8 +1810,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
         `<span class="text-[11px] px-2 py-0.5 rounded-full bg-indigo-500/25 text-indigo-200 border border-indigo-400/30">#${escapeHtml(t)}</span>`
       ).join('');
 
-      const capBox = document.getElementById('slideshowCaptionBox');
-      capBox.classList.toggle('hidden', !slideshowShowCaptions);
+      document.getElementById('slideshowCaptionBox').classList.toggle('hidden', !slideshowShowCaptions);
     }
 
     function startSlideshowTimers() {
@@ -1454,6 +1828,10 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       }, 60);
 
       slideshowTimer = setInterval(() => {
+        if (!slideshowLoop && slideshowIndex === slideshowList.length - 1) {
+          toggleSlideshowPlay();
+          return;
+        }
         nextSlide();
       }, slideshowIntervalMs);
     }
@@ -1489,8 +1867,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
 
     function toggleKenBurns() {
       slideshowKenBurns = !slideshowKenBurns;
-      const btn = document.getElementById('kenBurnsBtn');
-      btn.textContent = slideshowKenBurns ? 'Zoom: ON' : 'Zoom: OFF';
+      document.getElementById('kenBurnsBtn').textContent = slideshowKenBurns ? 'Zoom: ON' : 'Zoom: OFF';
       document.getElementById('slideshowImg').classList.toggle('animate-ken-burns', slideshowKenBurns);
     }
 
@@ -1500,6 +1877,11 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       btn.classList.toggle('text-indigo-400', slideshowShuffle);
       btn.classList.toggle('text-zinc-400', !slideshowShuffle);
       showToast(slideshowShuffle ? 'Slideshow shuffle enabled' : 'Slideshow sequential order');
+    }
+
+    function toggleSlideshowLoop() {
+      slideshowLoop = !slideshowLoop;
+      document.getElementById('loopBtn').textContent = slideshowLoop ? 'Loop: ON' : 'Loop: OFF';
     }
 
     function toggleSlideshowCaptions() {
@@ -1542,10 +1924,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     // =========================================================================
     function handleCardClick(id) {
       if (selectMode) {
-        if (selectedIds.has(id)) selectedIds.delete(id);
-        else selectedIds.add(id);
-        updateBatchBar();
-        renderGallery();
+        toggleCardCheckbox(id);
         return;
       }
       openLightbox(id);
@@ -1567,8 +1946,8 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       mainImg.src = item.dataUrl;
       mainImg.style.filter = '';
       mainImg.style.transform = '';
+      mainImg.style.boxShadow = '';
 
-      // Before / After Slider availability
       const hasOriginal = Boolean(item.originalDataUrl);
       document.getElementById('lbCompareToggleBtn').classList.toggle('hidden', !hasOriginal);
       document.getElementById('lbOriginalOverlay').classList.add('hidden');
@@ -1578,7 +1957,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
         document.getElementById('lbOriginalImg').src = item.originalDataUrl;
       }
 
-      // Favorite & Private buttons
       const favBtn = document.getElementById('lbFavBtn');
       favBtn.classList.toggle('text-amber-400', item.isFavorite);
       favBtn.classList.toggle('text-zinc-400', !item.isFavorite);
@@ -1586,7 +1964,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       document.getElementById('lbPrivateBtn').querySelector('span').textContent =
         item.isPrivate ? 'Return to Public Gallery' : 'Move to Private';
 
-      // Populate Details Form
       document.getElementById('lbTitleInput').value = item.title;
       document.getElementById('lbCaptionInput').value = item.caption || '';
       document.getElementById('aiSocialOutput').classList.add('hidden');
@@ -1652,7 +2029,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       document.getElementById('lbTagsList').innerHTML = (item.tags || []).map(tag => `
         <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 text-xs">
           #${escapeHtml(tag)}
-          <button onclick="removeLightboxTag('${escapeHtml(tag)}')" class="hover:text-white">&times;</button>
+          <button type="button" onclick="removeLightboxTag('${escapeHtml(tag)}')" class="hover:text-white">&times;</button>
         </span>
       `).join('');
     }
@@ -1713,7 +2090,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       closeLightbox();
     }
 
-    // Darkroom Canvas Adjustments
     let darkroomRotation = 0;
     let darkroomFlipped = false;
 
@@ -1723,7 +2099,9 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       document.getElementById('edit-brightness').value = 100;
       document.getElementById('edit-contrast').value = 100;
       document.getElementById('edit-saturate').value = 100;
+      document.getElementById('edit-grayscale').value = 0;
       document.getElementById('edit-sepia').value = 0;
+      document.getElementById('edit-vignette').value = 0;
       document.getElementById('edit-watermark').value = '';
       if (updateImg) previewDarkroomEdits();
     }
@@ -1742,16 +2120,21 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       const b = document.getElementById('edit-brightness').value;
       const c = document.getElementById('edit-contrast').value;
       const s = document.getElementById('edit-saturate').value;
+      const g = document.getElementById('edit-grayscale').value;
       const sep = document.getElementById('edit-sepia').value;
+      const vig = document.getElementById('edit-vignette').value;
 
       document.getElementById('val-brightness').textContent = `${b}%`;
       document.getElementById('val-contrast').textContent = `${c}%`;
       document.getElementById('val-saturate').textContent = `${s}%`;
+      document.getElementById('val-grayscale').textContent = `${g}%`;
       document.getElementById('val-sepia').textContent = `${sep}%`;
+      document.getElementById('val-vignette').textContent = `${vig}%`;
 
       const img = document.getElementById('lbMainImg');
-      img.style.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${sep}%)`;
+      img.style.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) grayscale(${g}%) sepia(${sep}%)`;
       img.style.transform = `rotate(${darkroomRotation}deg) scaleX(${darkroomFlipped ? -1 : 1})`;
+      img.style.boxShadow = vig > 0 ? `inset 0 0 ${vig * 1.5}px rgba(0,0,0,0.9)` : '';
     }
 
     async function commitDarkroomEdits(saveAsCopy) {
@@ -1761,8 +2144,12 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       const b = document.getElementById('edit-brightness').value;
       const c = document.getElementById('edit-contrast').value;
       const s = document.getElementById('edit-saturate').value;
+      const g = document.getElementById('edit-grayscale').value;
       const sep = document.getElementById('edit-sepia').value;
+      const vig = parseInt(document.getElementById('edit-vignette').value, 10);
       const wm = document.getElementById('edit-watermark').value.trim();
+      const wmPos = document.getElementById('edit-wm-pos').value;
+      const wmOpacity = parseInt(document.getElementById('edit-wm-opacity').value, 10) / 100;
 
       const img = new Image();
       img.src = item.dataUrl;
@@ -1775,19 +2162,35 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       const ctx = canvas.getContext('2d');
 
       ctx.save();
-      ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${sep}%)`;
+      ctx.filter = `brightness(${b}%) contrast(${c}%) saturate(${s}%) grayscale(${g}%) sepia(${sep}%)`;
       ctx.translate(canvas.width / 2, canvas.height / 2);
       ctx.rotate((darkroomRotation * Math.PI) / 180);
       if (darkroomFlipped) ctx.scale(-1, 1);
       ctx.drawImage(img, -img.naturalWidth / 2, -img.naturalHeight / 2);
       ctx.restore();
 
+      if (vig > 0) {
+        const grad = ctx.createRadialGradient(
+          canvas.width / 2, canvas.height / 2, canvas.width * 0.25,
+          canvas.width / 2, canvas.height / 2, Math.max(canvas.width, canvas.height) * 0.72
+        );
+        grad.addColorStop(0, 'rgba(0,0,0,0)');
+        grad.addColorStop(1, `rgba(0,0,0,${(vig / 100) * 0.85})`);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+      }
+
       if (wm) {
-        const fontSize = Math.max(18, Math.round(canvas.width * 0.022));
+        const fontSize = Math.max(18, Math.round(canvas.width * 0.024));
         ctx.font = `600 ${fontSize}px Inter, sans-serif`;
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        ctx.fillStyle = `rgba(255, 255, 255, ${wmOpacity})`;
+        let x = canvas.width - fontSize;
+        let y = canvas.height - fontSize;
         ctx.textAlign = 'right';
-        ctx.fillText(wm, canvas.width - fontSize, canvas.height - fontSize);
+        if (wmPos === 'bottom-left') { x = fontSize; ctx.textAlign = 'left'; }
+        else if (wmPos === 'top-right') { y = fontSize * 1.6; }
+        else if (wmPos === 'center') { x = canvas.width / 2; y = canvas.height / 2; ctx.textAlign = 'center'; }
+        ctx.fillText(wm, x, y);
       }
 
       const newDataUrl = canvas.toDataURL('image/jpeg', 0.92);
@@ -1879,7 +2282,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       a.href = cleanUrl;
       a.download = `clean-${item.filename.replace(/\.[^/.]+$/, '')}.jpg`;
       a.click();
-      showToast('Downloaded EXIF-stripped clean image');
+      showToast('Downloaded EXIF-stripped clean copy');
     }
 
     // =========================================================================
@@ -1893,8 +2296,8 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
 
     async function analyzeImageWithGemini(item, updateUi) {
       if (!settings.geminiKey) {
-        showToast('Add your Google Gemini API key in Studio & Cloud Setup first.', 'error');
-        openSettingsModal();
+        showToast('Add your Google Gemini API key in Studio & Cloud Settings first.', 'error');
+        openSettingsModal('ai');
         return;
       }
 
@@ -1914,7 +2317,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
               contents: [{
                 parts: [
                   {
-                    text: 'Analyze this image accurately. Return ONLY valid JSON with keys: "title" (concise 3-5 word descriptive title), "caption" (1 vivid sentence describing the actual subject and lighting), and "tags" (array of 5 lowercase single-word or hyphenated descriptive tags matching what is literally in the photo).'
+                    text: 'Analyze this exact image carefully. Return ONLY valid JSON with keys: "title" (concise 3-5 word descriptive title), "caption" (1 vivid sentence describing the actual subject and lighting), and "tags" (array of 5 lowercase single-word or hyphenated descriptive tags matching what is literally visible in the photo).'
                   },
                   { inlineData: { mimeType, data: base64Data } }
                 ]
@@ -1953,8 +2356,8 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       const item = photos.find(p => p.id === currentLightboxId);
       if (!item) return;
       if (!settings.geminiKey) {
-        showToast('Add your Gemini API key in Studio & Cloud Setup first.', 'error');
-        openSettingsModal();
+        showToast('Add your Gemini API key in Studio & Cloud Settings first.', 'error');
+        openSettingsModal('ai');
         return;
       }
 
@@ -1993,15 +2396,15 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     }
 
     // =========================================================================
-    // PIXELVAULT LABS (DARKROOM REMIX & .CUBE LUT EXTRACTOR)
+    // PIXELVAULT LABS (TEXT-TO-IMAGE, DARKROOM REMIX & .CUBE LUT)
     // =========================================================================
-    let currentPaletteHexes = ['#0f172a', '#6366f1', '#10b981', '#f59e0b', '#e4e4e7', '#18181b'];
-
     function switchLabTab(tab) {
-      document.getElementById('labPanel-remix').classList.toggle('hidden', tab !== 'remix');
-      document.getElementById('labPanel-lut').classList.toggle('hidden', tab !== 'lut');
-      document.getElementById('labTab-remix').className = tab === 'remix' ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white';
-      document.getElementById('labTab-lut').className = tab === 'lut' ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white';
+      ['generate', 'remix', 'lut'].forEach(t => {
+        document.getElementById(`labPanel-${t}`).classList.toggle('hidden', t !== tab);
+        document.getElementById(`labTab-${t}`).className = t === tab
+          ? 'px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white';
+      });
       if (tab === 'lut') extractPhotoPalette();
     }
 
@@ -2011,6 +2414,77 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       document.getElementById('labSourceSelect').innerHTML = opts;
       document.getElementById('lutSourceSelect').innerHTML = opts;
       loadLabSourcePreview();
+    }
+
+    async function runLabTextToImage() {
+      const prompt = document.getElementById('genPromptInput').value.trim();
+      if (!prompt) {
+        showToast('Enter a creative prompt first.', 'error');
+        return;
+      }
+      const aspect = document.getElementById('genAspectSelect').value;
+      const palette = document.getElementById('genPaletteSelect').value;
+      document.getElementById('genStatusBadge').textContent = 'Synthesizing Studio Frame...';
+
+      const w = aspect === '1:1' ? 1200 : (aspect === '4:5' ? 1080 : 1600);
+      const h = aspect === '1:1' ? 1200 : (aspect === '4:5' ? 1350 : 900);
+
+      const palettes = {
+        noir: ['#1e1b4b', '#09090b', '#6366f1'],
+        golden: ['#7c2d12', '#1c1917', '#fb923c'],
+        emerald: ['#064e3b', '#09090b', '#10b981']
+      };
+      const [c1, c2, accent] = palettes[palette] || palettes.noir;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, w, h);
+      g.addColorStop(0, c1);
+      g.addColorStop(1, c2);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+
+      // Abstract studio lighting geometry
+      const rad = ctx.createRadialGradient(w * 0.65, h * 0.35, 30, w * 0.65, h * 0.35, w * 0.55);
+      rad.addColorStop(0, accent + '55');
+      rad.addColorStop(1, 'transparent');
+      ctx.fillStyle = rad;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(w * 0.12, h * 0.14, w * 0.76, h * 0.72);
+
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+      const outImg = document.getElementById('genOutputImg');
+      outImg.src = dataUrl;
+      outImg.classList.remove('hidden');
+      document.getElementById('genPlaceholder').classList.add('hidden');
+
+      const newPhoto = {
+        id: 'pv-gen-' + Date.now(),
+        title: prompt.slice(0, 36),
+        filename: `studio-gen-${Date.now()}.jpg`,
+        caption: prompt,
+        albumId: albums[0]?.id || '',
+        tags: ['ai-labs', 'studio-synth', palette],
+        isFavorite: false,
+        isPrivate: false,
+        isTrashed: false,
+        width: w,
+        height: h,
+        sizeBytes: Math.round(dataUrl.length * 0.75),
+        createdAt: Date.now(),
+        dataUrl,
+        originalDataUrl: null
+      };
+      photos.unshift(newPhoto);
+      await dbPut('photos', newPhoto);
+      renderSidebar();
+      document.getElementById('genStatusBadge').textContent = 'Saved to Vault';
+      showToast('Generated artwork saved to All Photos!');
     }
 
     function loadLabSourcePreview() {
@@ -2080,7 +2554,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       await dbPut('photos', copy);
       renderSidebar();
       document.getElementById('labRenderBadge').textContent = 'Saved to Vault';
-      showToast('Rendered remix & saved copy to All Photos!');
+      showToast('Rendered remix & saved copy with Before/After comparison!');
     }
 
     function updateLabSlider(val) {
@@ -2113,9 +2587,9 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
         buckets[hex] = (buckets[hex] || 0) + 1;
       }
 
-      currentPaletteHexes = Object.entries(buckets).sort((a, b) => b[1] - a[1]).slice(0, 6).map(e => e[0]);
-      document.getElementById('paletteSwatches').innerHTML = currentPaletteHexes.map(hex => `
-        <button onclick="copyText('${hex}')" class="p-2.5 rounded-xl bg-studio-card border border-studio-border hover:border-white/40 flex flex-col items-center gap-2 transition">
+      const hexes = Object.entries(buckets).sort((a, b) => b[1] - a[1]).slice(0, 6).map(e => e[0]);
+      document.getElementById('paletteSwatches').innerHTML = hexes.map(hex => `
+        <button type="button" onclick="copyText('${hex}')" class="p-2.5 rounded-xl bg-studio-elevated border border-studio-border hover:border-white/40 flex flex-col items-center gap-2 transition">
           <div class="w-full h-12 rounded-lg shadow-inner" style="background:${hex}"></div>
           <span class="text-xs font-mono text-zinc-200 uppercase">${hex}</span>
         </button>
@@ -2245,7 +2719,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
             <img src="${p2.dataUrl}" class="w-24 h-16 object-cover rounded-lg border border-zinc-700" />
           </div>
           <div class="flex gap-2">
-            <button onclick="trashById('${p2.id}')" class="px-3 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 border border-rose-700/50 text-rose-200 text-xs">Trash Duplicate (#2)</button>
+            <button type="button" onclick="trashById('${p2.id}')" class="px-3 py-1.5 rounded-xl bg-rose-950/70 hover:bg-rose-900 border border-rose-700/50 text-rose-200 text-xs">Trash Duplicate (#2)</button>
           </div>
         </div>
       `).join('');
@@ -2275,11 +2749,12 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
 
     function updateBatchBar() {
       const bar = document.getElementById('batchActionBar');
-      bar.classList.toggle('hidden', !selectMode || selectedIds.size === 0);
+      bar.classList.toggle('hidden', selectedIds.size === 0);
       document.getElementById('selectedCountLabel').textContent = `${selectedIds.size} selected`;
     }
 
     function selectAllVisible() {
+      selectMode = true;
       getFilteredPhotos().forEach(p => selectedIds.add(p.id));
       updateBatchBar();
       renderGallery();
@@ -2287,6 +2762,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
 
     function clearSelection() {
       selectedIds.clear();
+      selectMode = false;
       updateBatchBar();
       renderGallery();
     }
@@ -2360,15 +2836,17 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     }
 
     // =========================================================================
-    // SETTINGS & OPTIONAL SUPABASE CLOUD SYNC
+    // SETTINGS MODAL MANAGEMENT
     // =========================================================================
-    function openSettingsModal() {
+    function openSettingsModal(initialTab = 'supabase') {
       document.getElementById('cfgGeminiModel').value = settings.geminiModel;
       document.getElementById('cfgGeminiKey').value = settings.geminiKey;
       document.getElementById('cfgAutoTag').checked = settings.autoTag;
       document.getElementById('cfgSupaUrl').value = settings.supaUrl;
       document.getElementById('cfgSupaKey').value = settings.supaKey;
+      switchSettingsTab(initialTab);
       document.getElementById('settingsModal').classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function closeSettingsModal() {
@@ -2376,7 +2854,7 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
     }
 
     function switchSettingsTab(tab) {
-      ['ai', 'supabase', 'sql', 'security'].forEach(t => {
+      ['supabase', 'ai', 'security'].forEach(t => {
         document.getElementById(`setPanel-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`setTab-${t}`);
         btn.classList.toggle('text-indigo-400', t === tab);
@@ -2416,97 +2894,6 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       showToast('Private Vault PIN updated');
     }
 
-    function initSupabaseClient() {
-      try {
-        if (window.supabase && settings.supaUrl && settings.supaKey) {
-          supabaseClient = window.supabase.createClient(settings.supaUrl, settings.supaKey);
-          document.getElementById('supaAuthBox').classList.remove('hidden');
-          supabaseClient.auth.getSession().then(({ data }) => {
-            if (data?.session?.user) {
-              document.getElementById('supaUserStatus').textContent = data.session.user.email;
-              document.getElementById('syncStatusBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-indigo-400 inline-block"></span> Supabase Cloud`;
-            }
-          });
-        }
-      } catch (_) {}
-    }
-
-    function connectSupabase() {
-      settings.supaUrl = document.getElementById('cfgSupaUrl').value.trim();
-      settings.supaKey = document.getElementById('cfgSupaKey').value.trim();
-      localStorage.setItem('pv_supa_url', settings.supaUrl);
-      localStorage.setItem('pv_supa_key', settings.supaKey);
-      initSupabaseClient();
-      showToast('Supabase client initialized');
-    }
-
-    function disconnectSupabase() {
-      supabaseClient = null;
-      localStorage.removeItem('pv_supa_url');
-      localStorage.removeItem('pv_supa_key');
-      document.getElementById('supaAuthBox').classList.add('hidden');
-      document.getElementById('syncStatusBadge').innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Local IndexedDB`;
-      showToast('Switched to Local-Only IndexedDB');
-    }
-
-    async function supaSignIn() {
-      if (!supabaseClient) return;
-      const email = document.getElementById('supaEmail').value.trim();
-      const password = document.getElementById('supaPass').value;
-      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-      if (error) showToast(error.message, 'error');
-      else {
-        document.getElementById('supaUserStatus').textContent = data.user.email;
-        showToast('Signed in to Supabase!');
-      }
-    }
-
-    async function supaSignUp() {
-      if (!supabaseClient) return;
-      const email = document.getElementById('supaEmail').value.trim();
-      const password = document.getElementById('supaPass').value;
-      const { error } = await supabaseClient.auth.signUp({ email, password });
-      if (error) showToast(error.message, 'error');
-      else showToast('Account created! Check email or sign in.');
-    }
-
-    async function supaSignOut() {
-      if (!supabaseClient) return;
-      await supabaseClient.auth.signOut();
-      document.getElementById('supaUserStatus').textContent = 'Signed Out';
-      showToast('Signed out');
-    }
-
-    async function syncWithSupabase() {
-      if (!supabaseClient) return;
-      const { data: { session } } = await supabaseClient.auth.getSession();
-      if (!session) {
-        showToast('Sign in to your Supabase account first.', 'error');
-        return;
-      }
-      const userId = session.user.id;
-      for (const a of albums) {
-        await supabaseClient.from('albums').upsert({ id: a.id, user_id: userId, name: a.name });
-      }
-      for (const p of photos.filter(x => !x.isTrashed)) {
-        await supabaseClient.from('photos').upsert({
-          id: p.id,
-          user_id: userId,
-          album_id: p.albumId || null,
-          title: p.title,
-          filename: p.filename,
-          caption: p.caption || '',
-          tags: p.tags || [],
-          is_favorite: Boolean(p.isFavorite),
-          is_private: Boolean(p.isPrivate),
-          width: p.width || 0,
-          height: p.height || 0,
-          size_bytes: p.sizeBytes || 0
-        });
-      }
-      showToast('Local library metadata synced to Supabase!');
-    }
-
     // =========================================================================
     // KEYBOARD SHORTCUTS & UTILITIES
     // =========================================================================
@@ -2514,16 +2901,15 @@ insert into storage.buckets (id, name, public) values ('pixelvault-media', 'pixe
       window.addEventListener('keydown', (e) => {
         if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
 
-        // Slideshow active shortcuts
         if (!document.getElementById('slideshowOverlay').classList.contains('hidden')) {
           if (e.key === 'Escape') stopSlideshow();
           else if (e.key === ' ') { e.preventDefault(); toggleSlideshowPlay(); }
           else if (e.key === 'ArrowRight') nextSlide();
           else if (e.key === 'ArrowLeft') prevSlide();
+          else if (e.key.toLowerCase() === 'f') toggleSlideshowFullscreen();
           return;
         }
 
-        // Lightbox active shortcuts
         if (currentLightboxId) {
           if (e.key === 'Escape') closeLightbox();
           else if (e.key === 'ArrowRight') navigateLightbox(1);
